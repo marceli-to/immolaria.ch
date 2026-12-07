@@ -17,14 +17,17 @@
 <x-layouts.app page="kontakt" footer-tone="light-lg" title="Kontakt – Immolaria" description="Offerte anfragen oder Termin vereinbaren: Immolaria GmbH, Erlenstrasse 11, 8335 Hittnau, 044 515 20 25, fb@immolaria.ch.">
 	<x-slot:background>
 		<div class="bg-light absolute inset-0 lg:hidden"></div>
-		<x-keyhole-scene class="max-lg:hidden" eager :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" :inner="$scene['inner']" focus="object-right">
+		<x-keyhole-scene class="max-lg:hidden lg:[--u:min(max(100svh,720px)/900,100cqw/1440)] lg:[--shift:calc(max(100svh,720px)_-_900*var(--u))]" eager :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" :inner="$scene['inner']" focus="object-right">
 			<div class="absolute inset-0 bg-linear-to-b from-white/80 to-white/0 mix-blend-overlay"></div>
 			<div class="absolute inset-x-0 top-0 h-286 bg-linear-to-b from-white to-white/0 mix-blend-soft-light"></div>
 		</x-keyhole-scene>
 	</x-slot:background>
 
-	{{-- The keyhole scales with the screen height, so below 1440 the form keeps to the left half. --}}
-	<x-page-text gap="gap-32 lg:gap-40" width="lg:w-1/2 2xl:w-3/5">
+	{{--
+		The keyhole scales with the screen height, but the 1440 frame never gets wider than the screen
+		(in a tall window it shrinks and sits at the bottom of the screen), so it keeps to the right 2/5.
+	--}}
+	<x-page-text gap="gap-32 lg:gap-40" width="lg:w-3/5">
 		<x-slot:title>Wir freuen uns<br class="max-md:hidden"> auf Ihre Anfrage.</x-slot:title>
 
 		<div class="flex flex-col gap-40 2xl:flex-row 2xl:gap-20">
@@ -44,7 +47,7 @@
 		</div>
 	</x-page-text>
 
-	<x-slot:aside class="mt-48 h-400 overflow-hidden lg:hidden">
+	<x-slot:aside class="mt-48 aspect-16/10 overflow-hidden [--u:calc(100cqw/1120)] lg:hidden">
 		<x-keyhole-scene :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" :inner="$scene['inner']" :bottom="60" focus="object-[80%_50%]">
 			<div class="absolute inset-0 bg-linear-to-b from-white/80 to-white/0 mix-blend-overlay"></div>
 		</x-keyhole-scene>

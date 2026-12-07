@@ -330,11 +330,12 @@
 	The keyhole artwork, placed as in the 1440 × 900 frame: --x / --y / --w / --h are design pixels
 	(x from the left edge of the frame), --u is one design pixel (page-frame). The frame is anchored at
 	its right edge. keyhole-from-bottom places it --b design pixels above the bottom instead (mobile).
+	--shift (a length) moves the frame down (Kontakt: the frame scaled to the width in a tall window).
 */
 @utility keyhole-place {
 	position: absolute;
 	left: calc(100cqw - (1440 - var(--x)) * var(--u));
-	top: calc((var(--y) + var(--dy, 0)) * var(--u));
+	top: calc((var(--y) + var(--dy, 0)) * var(--u) + var(--shift, 0px));
 	width: calc(var(--w) * var(--u));
 	height: calc(var(--h) * var(--u));
 	/* Wider than the screen on phones: the reset's max-width: 100% on img would shrink the artwork. */
@@ -355,7 +356,7 @@
 	mask-repeat: no-repeat;
 	mask-position:
 		0 0,
-		left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy, 0)) * var(--u));
+		left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy, 0)) * var(--u) + var(--shift, 0px));
 	mask-size:
 		100% 100%,
 		calc(var(--w) * var(--u)) calc(var(--h) * var(--u));
@@ -375,7 +376,7 @@
 	backdrop-filter: blur(var(--blur));
 	mask-image: var(--window);
 	mask-repeat: no-repeat;
-	mask-position: left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy, 0)) * var(--u));
+	mask-position: left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy, 0)) * var(--u) + var(--shift, 0px));
 	mask-size: calc(var(--w) * var(--u)) calc(var(--h) * var(--u));
 }
 

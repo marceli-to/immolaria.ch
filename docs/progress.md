@@ -15,6 +15,7 @@ What has been done, newest first. What's still open is in `docs/missing.md`.
 - Home on small screens: the keyhole scene is anchored to the accreditations block below its gap (CSS anchor positioning; the old bottom placement is the fallback), 32px from the button and the accreditations at every width. The photo around the keyhole shows at 1.4× its desktop scale, grown around the window, and fades into the same photo blurred behind the page. The window ends flat between the ends of the outline.
 - Page transitions: leaving a scrolled page (the footer links of the legal pages) is a plain fade-out / fade-in of the whole page; the slide moved header, footer and content by the scroll distance.
 - Big headings a little tighter: 2xl 34/38, 3xl 44/47, 4xl 56/60, 5xl 72/75, 6xl 95/98.
+- Kontakt below 1024: the photo is a 16:10 block with a smaller keyhole (its own `--u`, 1/1120 of the width), whole at every width. From 1024: the keyhole scales with the height but the 1440 frame never gets wider than the screen; in a tall window it shrinks and sits at the bottom of the screen (`--shift` on the keyhole utilities). The form is 3/5 wide at every desktop size.
 
 ### Scaffold from valtoris.ch and the whole site
 
