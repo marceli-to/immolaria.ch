@@ -14,7 +14,7 @@
 			:line="['schluesselloch-linie', 733, 114, 806, 788]"
 			:window="['fenster-home', 960, 312, 351, 608]"
 			:bottom="460"
-			:anchor="['--home-keyhole', 2120, 620, 6]"
+			:anchor="['--home-keyhole', '32px', 1.4]"
 		/>
 		{{-- Outside the scene: on small screens the scene is a box that follows the keyhole, not the page. --}}
 		<div class="absolute inset-x-0 top-0 h-286 bg-linear-to-b from-white to-white/0 mix-blend-soft-light"></div>
@@ -29,8 +29,8 @@
 		</p>
 		<x-button variant="light" :href="route('kontakt')" class="mt-20">Offerte anfragen</x-button>
 
-		{{-- On small screens the keyhole sits in the gap above this (its scene is anchored here). --}}
-		<div class="mt-[calc(800*var(--u))] flex flex-col [anchor-name:--home-keyhole] gap-24 lg:mt-52 lg:flex-row lg:gap-64">
+		{{-- On small screens the keyhole (788 design pixels) sits in the gap above this, 32px from either side (its scene is anchored here). --}}
+		<div class="mt-[calc(788*var(--u)+64px)] flex flex-col [anchor-name:--home-keyhole] gap-24 lg:mt-52 lg:flex-row lg:gap-64">
 			<div class="flex flex-col gap-8">
 				<p>Akkreditiert bei</p>
 				<div class="flex h-32 items-center gap-20">

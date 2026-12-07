@@ -367,12 +367,30 @@
 		left calc(100cqw - (1440 - var(--x)) * var(--u)) bottom calc(var(--b) * var(--u));
 }
 
+/* The reverse: blurs the photo only inside --window (keyhole-scene inner), placed the same way. */
+@utility keyhole-frost {
+	position: absolute;
+	inset: 0;
+	backdrop-filter: blur(var(--blur));
+	mask-image: var(--window);
+	mask-repeat: no-repeat;
+	mask-position: left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy, 0)) * var(--u));
+	mask-size: calc(var(--w) * var(--u)) calc(var(--h) * var(--u));
+}
+
+@utility keyhole-frost-from-bottom {
+	mask-position: left calc(100cqw - (1440 - var(--x)) * var(--u)) bottom calc(var(--b) * var(--u));
+}
+
 /*
 	Home on small screens: the keyhole sits in a gap in the content, whose place depends on how the text
 	above it wraps. The scene (photo, blur, outline) is a box anchored to the element below the gap
-	(keyhole-scene anchor): --above design pixels above its top, --span tall, the artwork moved down by
-	--dy. For the anchor to reach the scene, the page background stops being a containing block and the
-	page clips the box instead. Without anchor positioning the scene stays placed from the bottom.
+	(keyhole-scene anchor): the scaled photo, --span design pixels tall, with the outline's bottom edge
+	--above design pixels down it and --anchor-gap above the anchor; the frame's artwork moves down by
+	--dy. It fades in above the outline (--fade-in) and out below it (--fade-out) into the blurred photo
+	behind the page. For the anchor to reach the box, the page background stops being a containing
+	block and the page clips the box instead. Without anchor positioning the scene stays placed from
+	the bottom.
 */
 @media (width < 64rem) {
 	@supports (anchor-name: --a) {
@@ -388,8 +406,22 @@
 			--dy: var(--anchor-dy);
 			position-anchor: var(--anchor);
 			inset: auto 0;
-			top: calc(anchor(top) - var(--above) * var(--u));
+			top: calc(anchor(top) - var(--anchor-gap) - var(--above) * var(--u));
 			height: calc(var(--span) * var(--u));
+			mask-image: linear-gradient(
+				transparent,
+				#000 calc(var(--fade-in) * var(--u)),
+				#000 calc(var(--fade-out) * var(--u)),
+				transparent
+			);
+
+			.keyhole-photo {
+				inset: auto;
+				left: calc(100cqw - (1440 - var(--x)) * var(--u));
+				top: calc((var(--y) + var(--dy)) * var(--u));
+				width: calc(var(--w) * var(--u));
+				height: calc(var(--h) * var(--u));
+			}
 
 			.keyhole-place {
 				top: calc((var(--y) + var(--dy)) * var(--u));

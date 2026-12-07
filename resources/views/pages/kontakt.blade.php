@@ -9,14 +9,15 @@
 		'alt' => '',
 		'blur' => 10,
 		'line' => ['schluesselloch-linie-klein', 866, 325, 589, 575],
-		'window' => ['fenster-kontakt', 866, 325, 589, 575],
+		'window' => ['fenster-kontakt-aussen', 866, 325, 589, 575],
+		'inner' => ['fenster-kontakt-innen', 866, 325, 589, 575, 4],
 	];
 @endphp
 
 <x-layouts.app page="kontakt" footer-tone="light-lg" title="Kontakt – Immolaria" description="Offerte anfragen oder Termin vereinbaren: Immolaria GmbH, Erlenstrasse 11, 8335 Hittnau, 044 515 20 25, fb@immolaria.ch.">
 	<x-slot:background>
 		<div class="bg-light absolute inset-0 lg:hidden"></div>
-		<x-keyhole-scene class="max-lg:hidden" eager :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" focus="object-right">
+		<x-keyhole-scene class="max-lg:hidden" eager :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" :inner="$scene['inner']" focus="object-right">
 			<div class="absolute inset-0 bg-linear-to-b from-white/80 to-white/0 mix-blend-overlay"></div>
 			<div class="absolute inset-x-0 top-0 h-286 bg-linear-to-b from-white to-white/0 mix-blend-soft-light"></div>
 		</x-keyhole-scene>
@@ -44,7 +45,7 @@
 	</x-page-text>
 
 	<x-slot:aside class="mt-48 h-400 overflow-hidden lg:hidden">
-		<x-keyhole-scene :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" :bottom="60" focus="object-[80%_50%]">
+		<x-keyhole-scene :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" :inner="$scene['inner']" :bottom="60" focus="object-[80%_50%]">
 			<div class="absolute inset-0 bg-linear-to-b from-white/80 to-white/0 mix-blend-overlay"></div>
 		</x-keyhole-scene>
 	</x-slot:aside>
