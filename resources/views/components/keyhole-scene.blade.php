@@ -1,0 +1,54 @@
+{{--
+	A photo seen through the keyhole, as on Home and Kontakt: the photo is blurred everywhere except
+	inside the keyhole window, and the white keyhole outline sits on it. Built from the original
+	photo (not the flattened export), so it can be cropped for any screen.
+
+	photo:  name in resources/images/images.json
+	focus:  the photo's object-position classes
+	blur:   blur radius in px (Figma's glass effect)
+	line:   [svg, x, y, w, h] of the outline in the 1440 × 900 frame
+	window: [svg, x, y, w, h] of the sharp window
+	bottom: on small screens, the outline's bottom edge this many design pixels above the bottom of
+	        the page (null: placed as on wide screens)
+	The slot holds the overlays drawn above the photo and below the blur.
+--}}
+@props([
+	'photo',
+	'alt' => '',
+	'focus' => 'object-center',
+	'blur' => 15,
+	'line',
+	'window',
+	'bottom' => null,
+	'eager' => false,
+])
+
+@php
+	[$lineSvg, $lx, $ly, $lw, $lh] = $line;
+	[$windowSvg, $wx, $wy, $ww, $wh] = $window;
+
+	$lineVars = "--x: {$lx}; --y: {$ly}; --w: {$lw}; --h: {$lh};";
+	$windowVars = "--x: {$wx}; --y: {$wy}; --w: {$ww}; --h: {$wh}; --blur: {$blur}px; --window: url('".asset("images/svg/{$windowSvg}.svg")."');";
+
+	// Anchored from the bottom on small screens: the window keeps its place inside the outline.
+	if ($bottom !== null) {
+		$lineVars .= " --b: {$bottom};";
+		$windowVars .= ' --b: '.($bottom + ($ly + $lh) - ($wy + $wh)).';';
+	}
+@endphp
+
+<div {{ $attributes->class('absolute inset-0') }}>
+	<x-picture :name="$photo" :alt="$alt" :loading="$eager ? 'eager' : 'lazy'" sizes="100vw" class="absolute inset-0" img-class="size-full object-cover {{ $focus }}" />
+
+	{{ $slot }}
+
+	<div @class(['keyhole-blur', 'max-lg:keyhole-blur-from-bottom' => $bottom !== null]) style="{{ $windowVars }}"></div>
+	<img
+		src="{{ asset("images/svg/{$lineSvg}.svg") }}"
+		alt=""
+		width="{{ $lw }}"
+		height="{{ $lh }}"
+		@class(['keyhole-place', 'max-lg:keyhole-from-bottom' => $bottom !== null])
+		style="{{ $lineVars }}"
+	>
+</div>

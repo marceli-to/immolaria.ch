@@ -1,0 +1,10 @@
+{
+	"_comment": "Photos rendered to public/images/{name}-{width}.{avif,webp,jpg} by scripts/images.mjs and used by <x-picture>. width/height are the source's, for the aspect ratio. home, kontakt and portrait are cut as framed in the Figma file.",
+	"home": { "source": "home.jpg", "width": 2780, "height": 1737, "widths": [960, 1440, 2160, 2780] },
+	"kontakt": { "source": "kontakt.jpg", "width": 2000, "height": 1250, "widths": [960, 1440, 2000] },
+	"portrait": { "source": "portrait.jpg", "width": 1997, "height": 3131, "widths": [480, 720, 1080, 1440] },
+	"ratgeber-kauf-verkauf": { "source": "ratgeber-kauf-verkauf.jpg", "width": 1122, "height": 1402, "widths": [480, 720, 1080] },
+	"ratgeber-erbteilung-schenkung": { "source": "ratgeber-erbteilung-schenkung.jpg", "width": 1086, "height": 1448, "widths": [480, 720, 1080] },
+	"ratgeber-scheidung-trennung": { "source": "ratgeber-scheidung-trennung.jpg", "width": 1448, "height": 1086, "widths": [720, 1080, 1440] },
+	"ratgeber-banken-aemter": { "source": "ratgeber-banken-aemter.jpg", "width": 2411, "height": 1361, "widths": [1080, 1620, 2400] }
+}

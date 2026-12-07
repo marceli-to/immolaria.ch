@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/build/assets/inter-100-900-normal-Dx4kXJAl.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial");
+  ascent-override: 89.54%;
+  descent-override: 22.30%;
+  line-gap-override: 0.00%;
+  size-adjust: 108.19%;
+}
+
+:root {
+  --font-inter: "Inter", "Inter fallback";
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}

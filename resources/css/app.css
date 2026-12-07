@@ -1,0 +1,369 @@
+@import 'tailwindcss' source(none);
+
+/* Only the templates and scripts contain classes. */
+@source '../views';
+@source '../js';
+/* The Ratgeber photo crops (object-[…]) are in the content config. */
+@source '../../config/immolaria.php';
+
+@theme {
+	/* One spacing step is one pixel: px-12 is 12px, max-w-796 is 796px. */
+	--spacing: 0.0625rem;
+
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+	/*
+		The type scale. The design's styles: Klein 11/22 (xs), Text 15/22 (sm), Lead 28/40 (xl),
+		Titel 56/64 (4xl), Headline 95/100 (6xl). The steps between are the smaller screens.
+	*/
+	--text-*: initial;
+	--text-xs: 0.6875rem;
+	--text-xs--line-height: 1.375rem;
+	--text-sm: 0.9375rem;
+	--text-sm--line-height: 1.375rem;
+	--text-lg: 1.25rem;
+	--text-lg--line-height: 1.75rem;
+	--text-xl: 1.75rem;
+	--text-xl--line-height: 2.5rem;
+	--text-2xl: 2.125rem;
+	--text-2xl--line-height: 2.5rem;
+	--text-3xl: 2.75rem;
+	--text-3xl--line-height: 3rem;
+	--text-4xl: 3.5rem;
+	--text-4xl--line-height: 4rem;
+	--text-5xl: 4.5rem;
+	--text-5xl--line-height: 4.75rem;
+	--text-6xl: 5.9375rem;
+	--text-6xl--line-height: 6.25rem;
+
+	/* The colours of the Styles page. */
+	--color-*: initial;
+	--color-white: #ffffff;
+	--color-black: #000000;
+	--color-midnight: #003845;
+	--color-glacier: #87a7b0;
+	--color-sunrise: #fffcf7;
+	--color-text: #3d3d3d;
+	/* Not in the design: form errors. */
+	--color-error: #b42318;
+
+	/* 2xl is the width of the design. */
+	--breakpoint-2xl: 90rem;
+
+	--ease-slide: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+@layer base {
+	html {
+		@apply bg-white font-sans text-midnight antialiased;
+	}
+
+	/* On body, not html: a font-size on html would change the rem, and with it every spacing. */
+	body {
+		@apply text-sm;
+	}
+
+	::selection {
+		@apply bg-midnight text-white;
+	}
+
+	a {
+		@apply decoration-current/50 underline-offset-4;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-4 outline-midnight;
+	}
+
+	[x-cloak] {
+		@apply hidden!;
+	}
+}
+
+/*
+	Page transitions between the pages (and between the Ratgeber occasions), as in the design: the new
+	page slides in from the side of its place in the navigation. The inline script in the layout sets
+	html[data-vt] on both pages: forward / back between pages, occasion-forward / occasion-back between
+	Ratgeber occasions; without it (other screens, reduced motion, a reload) there is no transition.
+	Each page is clipped like a panel; inside it the background moves slower (30 %) and the content
+	faster (140 %) than the panel, the parallax of the Figma frames.
+*/
+@view-transition {
+	navigation: auto;
+}
+
+.site-header {
+	view-transition-name: site-header;
+}
+
+.site-footer {
+	view-transition-name: site-footer;
+}
+
+:root:is([data-vt='forward'], [data-vt='back']) {
+	.page-bg {
+		view-transition-name: page-bg;
+	}
+
+	.page-content {
+		view-transition-name: page-content;
+	}
+
+	.page-aside {
+		view-transition-name: page-aside;
+	}
+}
+
+:root:is([data-vt='occasion-forward'], [data-vt='occasion-back']) {
+	.occasion-photo {
+		view-transition-name: occasion-photo;
+	}
+
+	.occasion-text {
+		view-transition-name: occasion-text;
+	}
+}
+
+:root[data-vt] {
+	&::view-transition-group(*) {
+		animation-duration: 900ms;
+		animation-timing-function: var(--ease-slide);
+	}
+
+	&::view-transition-group(page-bg) {
+		z-index: 0;
+	}
+
+	&::view-transition-image-pair(occasion-photo) {
+		overflow: clip;
+	}
+}
+
+:root[data-vt='forward'] {
+	&::view-transition-old(page-bg) {
+		animation: page-bg-out 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-new(page-bg) {
+		animation: page-bg-in 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-old(page-content),
+	&::view-transition-old(page-aside) {
+		animation: page-content-out 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-new(page-content),
+	&::view-transition-new(page-aside) {
+		animation: page-content-in 900ms var(--ease-slide) both;
+	}
+}
+
+:root[data-vt='back'] {
+	&::view-transition-old(page-bg) {
+		animation: page-bg-out-back 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-new(page-bg) {
+		animation: page-bg-in-back 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-old(page-content),
+	&::view-transition-old(page-aside) {
+		animation: page-content-out-back 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-new(page-content),
+	&::view-transition-new(page-aside) {
+		animation: page-content-in-back 900ms var(--ease-slide) both;
+	}
+}
+
+:root[data-vt='occasion-forward'] {
+	&::view-transition-old(occasion-photo) {
+		animation: slide-out 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-new(occasion-photo) {
+		animation: slide-in 900ms var(--ease-slide) both;
+	}
+}
+
+:root[data-vt='occasion-back'] {
+	&::view-transition-old(occasion-photo) {
+		animation: slide-out-back 900ms var(--ease-slide) both;
+	}
+
+	&::view-transition-new(occasion-photo) {
+		animation: slide-in-back 900ms var(--ease-slide) both;
+	}
+}
+
+/*
+	The panel edge moves a full width; the background inside it moves 30 % of it. So the visible
+	part of the background is cut where the panel edge is: inset 70 % of the way, in its own frame.
+*/
+@keyframes page-bg-out {
+	to {
+		transform: translateX(-30%);
+		clip-path: inset(0 70% 0 0);
+	}
+}
+
+@keyframes page-bg-in {
+	from {
+		transform: translateX(30%);
+		clip-path: inset(0 0 0 70%);
+	}
+}
+
+@keyframes page-bg-out-back {
+	to {
+		transform: translateX(30%);
+		clip-path: inset(0 0 0 70%);
+	}
+}
+
+@keyframes page-bg-in-back {
+	from {
+		transform: translateX(-30%);
+		clip-path: inset(0 70% 0 0);
+	}
+}
+
+@keyframes page-content-out {
+	to {
+		transform: translateX(-140%);
+	}
+}
+
+@keyframes page-content-in {
+	from {
+		transform: translateX(140%);
+	}
+}
+
+@keyframes page-content-out-back {
+	to {
+		transform: translateX(140%);
+	}
+}
+
+@keyframes page-content-in-back {
+	from {
+		transform: translateX(-140%);
+	}
+}
+
+@keyframes slide-out {
+	to {
+		transform: translateX(-100%);
+	}
+}
+
+@keyframes slide-in {
+	from {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes slide-out-back {
+	to {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes slide-in-back {
+	from {
+		transform: translateX(-100%);
+	}
+}
+
+/* Layout */
+@utility container-site {
+	@apply w-full px-20 md:px-32 lg:px-48;
+}
+
+/*
+	The panel. Container for the keyhole placement below (its width: 100cqw). --u is one design pixel:
+	on wide screens the 900px height of the frame scaled to the screen height (at least 720px), on
+	small ones 1/700 of the width, the scale of the mobile proposal.
+*/
+@utility page-frame {
+	container-type: inline-size;
+	--u: calc(100cqw / 700);
+
+	@media (width >= 64rem) {
+		--u: calc(max(100svh, 720px) / 900);
+	}
+}
+
+/* Type */
+@utility heading-hero {
+	@apply text-3xl font-bold text-white sm:text-4xl lg:text-5xl xl:text-6xl;
+}
+
+/* Long words like «Immobilienentscheidungen» break where the column is too narrow for them. */
+@utility heading-page {
+	hyphenate-limit-chars: 10 4 4;
+	@apply hyphens-auto text-2xl font-bold md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-4xl;
+}
+
+@utility text-lead {
+	@apply text-lg md:text-xl;
+}
+
+/*
+	Backgrounds. The light pages: white into Glacier (the design runs the gradient past the bottom, so it
+	only reaches about 60 % Glacier there), lit from the top by a white gradient.
+*/
+@utility bg-light {
+	background-image:
+		linear-gradient(to bottom, rgb(255 255 255 / 0.5), transparent 70%),
+		linear-gradient(to bottom, var(--color-white), color-mix(in srgb, var(--color-glacier) 60%, var(--color-white)));
+}
+
+/* The white veil at the top of a photo column, so the navigation stays readable on it. */
+@utility veil-top {
+	@apply bg-linear-to-b from-white/95 via-white/70 via-40% to-white/0;
+}
+
+/*
+	The keyhole artwork, placed as in the 1440 × 900 frame: --x / --y / --w / --h are design pixels
+	(x from the left edge of the frame), --u is one design pixel (page-frame). The frame is anchored at
+	its right edge. keyhole-from-bottom places it --b design pixels above the bottom instead (mobile).
+*/
+@utility keyhole-place {
+	position: absolute;
+	left: calc(100cqw - (1440 - var(--x)) * var(--u));
+	top: calc(var(--y) * var(--u));
+	width: calc(var(--w) * var(--u));
+	height: calc(var(--h) * var(--u));
+}
+
+@utility keyhole-from-bottom {
+	top: auto;
+	bottom: calc(var(--b) * var(--u));
+}
+
+/* Blurs the photo behind it everywhere except inside --window, a keyhole SVG placed like keyhole-place. */
+@utility keyhole-blur {
+	position: absolute;
+	inset: 0;
+	backdrop-filter: blur(var(--blur));
+	mask-image: linear-gradient(#000 0 0), var(--window);
+	mask-repeat: no-repeat;
+	mask-position:
+		0 0,
+		left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc(var(--y) * var(--u));
+	mask-size:
+		100% 100%,
+		calc(var(--w) * var(--u)) calc(var(--h) * var(--u));
+	mask-composite: exclude;
+}
+
+@utility keyhole-blur-from-bottom {
+	mask-position:
+		0 0,
+		left calc(100cqw - (1440 - var(--x)) * var(--u)) bottom calc(var(--b) * var(--u));
+}

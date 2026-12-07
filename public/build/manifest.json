@@ -1,0 +1,32 @@
+{
+  "_fonts-_bCuzJMO.css": {
+    "file": "assets/fonts-_bCuzJMO.css",
+    "src": "_fonts-_bCuzJMO.css"
+  },
+  "_inter-100-900-normal-Dx4kXJAl.woff2": {
+    "file": "assets/inter-100-900-normal-Dx4kXJAl.woff2",
+    "src": "_inter-100-900-normal-Dx4kXJAl.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CoCXYcZO.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/pfeil-unten-BAo6O1if.svg"
+    ]
+  },
+  "resources/images/pfeil-unten.svg": {
+    "file": "assets/pfeil-unten-BAo6O1if.svg",
+    "src": "resources/images/pfeil-unten.svg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DZ4edJjS.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

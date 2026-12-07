@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "style": {
+    "file": "assets/fonts-_bCuzJMO.css",
+    "familyStyles": {
+      "inter": "@font-face {\n  font-family: \"Inter\";\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url(\"/build/assets/inter-100-900-normal-Dx4kXJAl.woff2\") format(\"woff2\");\n}\n\n@font-face {\n  font-family: \"Inter fallback\";\n  src: local(\"Arial\");\n  ascent-override: 89.54%;\n  descent-override: 22.30%;\n  line-gap-override: 0.00%;\n  size-adjust: 108.19%;\n}\n\n.font-inter {\n  font-family: var(--font-inter);\n}"
+    },
+    "variables": {
+      "inter": "--font-inter: \"Inter\", \"Inter fallback\";"
+    }
+  },
+  "preloads": [
+    {
+      "alias": "inter",
+      "family": "Inter",
+      "weight": "100 900",
+      "style": "normal",
+      "file": "assets/inter-100-900-normal-Dx4kXJAl.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    }
+  ],
+  "families": {
+    "inter": {
+      "family": "Inter",
+      "variable": "--font-inter",
+      "fallbackFamily": "Inter fallback",
+      "variants": {
+        "100 900:normal": {
+          "files": [
+            {
+              "file": "assets/inter-100-900-normal-Dx4kXJAl.woff2",
+              "format": "woff2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
