@@ -16,7 +16,7 @@
 <x-layouts.app page="kontakt" title="Kontakt – Immolaria" description="Offerte anfragen oder Termin vereinbaren: Immolaria GmbH, Erlenstrasse 11, 8335 Hittnau, 044 515 20 25, fb@immolaria.ch.">
 	<x-slot:background>
 		<div class="bg-light absolute inset-0 lg:hidden"></div>
-		<x-keyhole-scene class="max-lg:hidden" :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" focus="object-right">
+		<x-keyhole-scene class="max-lg:hidden" eager :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" focus="object-right">
 			<div class="absolute inset-0 bg-linear-to-b from-white/80 to-white/0 mix-blend-overlay"></div>
 			<div class="absolute inset-x-0 top-0 h-286 bg-linear-to-b from-white to-white/0 mix-blend-soft-light"></div>
 		</x-keyhole-scene>

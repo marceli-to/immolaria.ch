@@ -29,7 +29,7 @@
 		<x-button variant="light" :href="route('kontakt')" class="mt-20">Offerte anfragen</x-button>
 
 		{{-- On small screens the keyhole sits in this gap. --}}
-		<div class="mt-[calc(800*var(--u))] grid gap-24 lg:mt-52 lg:grid-cols-[428px_auto] lg:gap-0">
+		<div class="mt-[calc(800*var(--u))] flex flex-col gap-24 lg:mt-52 lg:flex-row lg:gap-64">
 			<div class="flex flex-col gap-8">
 				<p>Akkreditiert bei</p>
 				<div class="flex h-32 items-center gap-20">

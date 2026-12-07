@@ -128,6 +128,17 @@
 		})();
 	</script>
 
+	{{--
+		Chrome renders a page while the pointer rests on its link, so the transition starts at once with
+		the photos in place. Kontakt is only fetched: prerendering it would start Turnstile unseen.
+	--}}
+	<script type="speculationrules">
+		{
+			"prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/kontakt" } }] }, "eagerness": "moderate" }],
+			"prefetch": [{ "where": { "href_matches": "/kontakt" }, "eagerness": "moderate" }]
+		}
+	</script>
+
 	{{ $head ?? '' }}
 
 	@fonts

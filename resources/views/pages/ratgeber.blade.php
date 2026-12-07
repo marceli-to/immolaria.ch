@@ -43,7 +43,7 @@
 	</x-page-text>
 
 	<x-slot:aside class="mt-48 aspect-4/5 overflow-hidden lg:mt-0 lg:aspect-auto">
-		<x-picture :name="$occasion['photo']" :alt="$occasion['alt']" :sizes="$sizes" class="occasion-photo absolute inset-0" :img-class="'size-full object-cover '.$occasion['focus']" />
+		<x-picture :name="$occasion['photo']" loading="eager" :alt="$occasion['alt']" :sizes="$sizes" class="occasion-photo absolute inset-0" :img-class="'size-full object-cover '.$occasion['focus']" />
 		<div class="veil-top absolute inset-x-0 top-0 h-152 max-lg:hidden"></div>
 	</x-slot:aside>
 </x-layouts.app>

@@ -50,12 +50,13 @@
 	/* 2xl is the width of the design. */
 	--breakpoint-2xl: 90rem;
 
-	--ease-slide: cubic-bezier(0.65, 0, 0.25, 1);
+	--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
+	/* Always a scrollbar (where the system shows them), so short and long pages line up. */
 	html {
-		@apply bg-white font-sans text-midnight antialiased;
+		@apply overflow-y-scroll bg-white font-sans text-midnight antialiased;
 	}
 
 	/* On body, not html: a font-size on html would change the rem, and with it every spacing. */
@@ -81,12 +82,12 @@
 }
 
 /*
-	Page transitions between the pages (and between the Ratgeber occasions), as in the design: the new
-	page slides in from the side of its place in the navigation. The inline script in the layout sets
-	html[data-vt] on both pages: forward / back between pages, occasion-forward / occasion-back between
-	Ratgeber occasions; without it (other screens, reduced motion, a reload) there is no transition.
-	Each page is clipped like a panel; inside it the background moves slower (30 %) and the content
-	faster (140 %) than the panel, the parallax of the Figma frames.
+	Page transitions between the pages (and between the Ratgeber occasions). The inline script in the
+	layout sets html[data-vt] on both pages: forward / back between pages, occasion-forward /
+	occasion-back between Ratgeber occasions; without it (small screens, reduced motion, a reload)
+	there is no transition. Header and footer stay put; backgrounds and photos cross-fade; the content
+	fades and moves a little in the direction of the navigation. Short and easing out, so it answers
+	the click at once.
 */
 @view-transition {
 	navigation: auto;
@@ -125,19 +126,30 @@
 }
 
 :root[data-vt] {
+	--vt-shift: 64px;
+
 	&::view-transition-group(*) {
-		animation-duration: 900ms;
-		animation-timing-function: var(--ease-slide);
+		animation-duration: 450ms;
+		animation-timing-function: var(--ease-out-soft);
 	}
 
-	&::view-transition-group(page-bg) {
-		z-index: 0;
-	}
-
-	/* Header and footer stay on top: the photo column of Über uns and Ratgeber runs behind the nav. */
+	/* Header and footer above the pages: the photo column of Über uns and Ratgeber runs behind the nav. */
 	&::view-transition-group(site-header),
 	&::view-transition-group(site-footer) {
 		z-index: 2;
+	}
+
+	/* Backgrounds and photos: a plain cross-fade. */
+	&::view-transition-old(page-bg),
+	&::view-transition-new(page-bg),
+	&::view-transition-new(page-aside) {
+		animation-duration: 450ms;
+		animation-timing-function: ease-in-out;
+	}
+
+	&::view-transition-old(page-aside) {
+		animation-duration: 300ms;
+		animation-timing-function: ease-in;
 	}
 
 	&::view-transition-image-pair(occasion-photo) {
@@ -145,48 +157,22 @@
 	}
 }
 
-:root[data-vt='forward'] {
-	&::view-transition-old(page-bg) {
-		animation: page-bg-out 900ms var(--ease-slide) both;
-	}
-
-	&::view-transition-new(page-bg) {
-		animation: page-bg-in 900ms var(--ease-slide) both;
-	}
-
-	&::view-transition-old(page-content),
-	&::view-transition-old(page-aside) {
-		animation: page-content-out 900ms var(--ease-slide) both;
-	}
-
-	&::view-transition-new(page-content),
-	&::view-transition-new(page-aside) {
-		animation: page-content-in 900ms var(--ease-slide) both;
-	}
-}
-
 :root[data-vt='back'] {
-	&::view-transition-old(page-bg) {
-		animation: page-bg-out-back 900ms var(--ease-slide) both;
+	--vt-shift: -64px;
+}
+
+/* The content leaves quickly and the new one settles in: they barely overlap. */
+:root:is([data-vt='forward'], [data-vt='back']) {
+	&::view-transition-old(page-content) {
+		animation: content-out 160ms ease-in both;
 	}
 
-	&::view-transition-new(page-bg) {
-		animation: page-bg-in-back 900ms var(--ease-slide) both;
-	}
-
-	&::view-transition-old(page-content),
-	&::view-transition-old(page-aside) {
-		animation: page-content-out-back 900ms var(--ease-slide) both;
-	}
-
-	&::view-transition-new(page-content),
-	&::view-transition-new(page-aside) {
-		animation: page-content-in-back 900ms var(--ease-slide) both;
+	&::view-transition-new(page-content) {
+		animation: content-in 450ms var(--ease-out-soft) 150ms both;
 	}
 }
 
-/* Between occasions only the photo slides. The text fades out, then the new one in, so the two never
-   overlap; the rest of the page (the active pill) changes quickly. */
+/* Between occasions the photo slides within its column; the text fades out, then the new one in. */
 :root:is([data-vt='occasion-forward'], [data-vt='occasion-back']) {
 	&::view-transition-old(root),
 	&::view-transition-new(root) {
@@ -194,88 +180,45 @@
 	}
 
 	&::view-transition-old(occasion-text) {
-		animation: fade-out 300ms ease-out both;
+		animation: fade-out 200ms ease-in both;
 	}
 
 	&::view-transition-new(occasion-text) {
-		animation: fade-in 400ms ease-out 400ms both;
+		animation: fade-in 350ms ease-out 200ms both;
 	}
 }
 
 :root[data-vt='occasion-forward'] {
 	&::view-transition-old(occasion-photo) {
-		animation: slide-out 900ms var(--ease-slide) both;
+		animation: slide-out 650ms var(--ease-out-soft) both;
 	}
 
 	&::view-transition-new(occasion-photo) {
-		animation: slide-in 900ms var(--ease-slide) both;
+		animation: slide-in 650ms var(--ease-out-soft) both;
 	}
 }
 
 :root[data-vt='occasion-back'] {
 	&::view-transition-old(occasion-photo) {
-		animation: slide-out-back 900ms var(--ease-slide) both;
+		animation: slide-out-back 650ms var(--ease-out-soft) both;
 	}
 
 	&::view-transition-new(occasion-photo) {
-		animation: slide-in-back 900ms var(--ease-slide) both;
+		animation: slide-in-back 650ms var(--ease-out-soft) both;
 	}
 }
 
-/*
-	The panel edge moves a full width; the background inside it moves 30 % of it. So the visible
-	part of the background is cut where the panel edge is: inset 70 % of the way, in its own frame.
-*/
-@keyframes page-bg-out {
+@keyframes content-out {
 	to {
-		transform: translateX(-30%);
-		clip-path: inset(0 70% 0 0);
+		opacity: 0;
+		transform: translateX(calc(var(--vt-shift) * -1));
 	}
 }
 
-@keyframes page-bg-in {
+@keyframes content-in {
 	from {
-		transform: translateX(30%);
-		clip-path: inset(0 0 0 70%);
-	}
-}
-
-@keyframes page-bg-out-back {
-	to {
-		transform: translateX(30%);
-		clip-path: inset(0 0 0 70%);
-	}
-}
-
-@keyframes page-bg-in-back {
-	from {
-		transform: translateX(-30%);
-		clip-path: inset(0 70% 0 0);
-	}
-}
-
-/* Content and aside move by the screen width (vw), not their own: the aside is only 2/5 wide. */
-@keyframes page-content-out {
-	to {
-		transform: translateX(-140vw);
-	}
-}
-
-@keyframes page-content-in {
-	from {
-		transform: translateX(140vw);
-	}
-}
-
-@keyframes page-content-out-back {
-	to {
-		transform: translateX(140vw);
-	}
-}
-
-@keyframes page-content-in-back {
-	from {
-		transform: translateX(-140vw);
+		opacity: 0;
+		transform: translateX(var(--vt-shift));
 	}
 }
 

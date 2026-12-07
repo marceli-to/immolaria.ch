@@ -46,16 +46,20 @@
 		</button>
 	</div>
 
+	{{--
+		The menu keeps its own scrollbar where the page has one and contains its scrolling, so the page
+		behind it is never locked (no overflow: hidden on html): nothing shifts when it opens or closes.
+	--}}
 	<div
 		id="menu"
 		x-show="open"
 		x-cloak
 		x-transition.opacity.duration.200ms
-		x-trap.noscroll="open"
+		x-trap="open"
 		role="dialog"
 		aria-modal="true"
 		aria-label="Menü"
-		class="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-midnight text-white lg:hidden"
+		class="fixed inset-0 z-50 flex flex-col justify-between overflow-y-scroll overscroll-contain bg-midnight text-white lg:hidden"
 	>
 		<div class="flex flex-col gap-48">
 			{{-- Same box as the header row above, so the logo stays put when the menu opens. --}}

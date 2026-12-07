@@ -30,7 +30,7 @@
 	</x-page-text>
 
 	<x-slot:aside class="mt-48 aspect-4/5 lg:mt-0 lg:aspect-auto">
-		<x-picture name="portrait" alt="Fabrizio Bresciani, Inhaber der Immolaria GmbH" sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0" img-class="size-full object-cover object-top" />
+		<x-picture name="portrait" loading="eager" alt="Fabrizio Bresciani, Inhaber der Immolaria GmbH" sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0" img-class="size-full object-cover object-top" />
 		<div class="veil-top absolute inset-x-0 top-0 h-152 max-lg:hidden"></div>
 		<p class="absolute bottom-36 left-20 font-bold text-white">Fabrizio Bresciani</p>
 	</x-slot:aside>
