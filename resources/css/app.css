@@ -318,6 +318,8 @@
 	top: calc(var(--y) * var(--u));
 	width: calc(var(--w) * var(--u));
 	height: calc(var(--h) * var(--u));
+	/* Wider than the screen on phones: the reset's max-width: 100% on img would shrink the artwork. */
+	max-width: none;
 }
 
 @utility keyhole-from-bottom {

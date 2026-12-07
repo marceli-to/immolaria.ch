@@ -27,12 +27,15 @@
 	[$lineSvg, $lx, $ly, $lw, $lh] = $line;
 	[$windowSvg, $wx, $wy, $ww, $wh] = $window;
 
-	$lineVars = "--x: {$lx}; --y: {$ly}; --w: {$lw}; --h: {$lh};";
+	// The outline's stroke is 1px at every size (non-scaling), centred on the outline; its SVG has
+	// a margin of 2 design pixels around the artwork so the stroke isn't clipped at the edges.
+	$pad = 2;
+	$lineVars = '--x: '.($lx - $pad).'; --y: '.($ly - $pad).'; --w: '.($lw + 2 * $pad).'; --h: '.($lh + 2 * $pad).';';
 	$windowVars = "--x: {$wx}; --y: {$wy}; --w: {$ww}; --h: {$wh}; --blur: {$blur}px; --window: url('".asset("images/svg/{$windowSvg}.svg")."');";
 
 	// Anchored from the bottom on small screens: the window keeps its place inside the outline.
 	if ($bottom !== null) {
-		$lineVars .= " --b: {$bottom};";
+		$lineVars .= ' --b: '.($bottom - $pad).';';
 		$windowVars .= ' --b: '.($bottom + ($ly + $lh) - ($wy + $wh)).';';
 	}
 @endphp
@@ -46,8 +49,8 @@
 	<img
 		src="{{ asset("images/svg/{$lineSvg}.svg") }}"
 		alt=""
-		width="{{ $lw }}"
-		height="{{ $lh }}"
+		width="{{ $lw + 2 * $pad }}"
+		height="{{ $lh + 2 * $pad }}"
 		@class(['keyhole-place', 'max-lg:keyhole-from-bottom' => $bottom !== null])
 		style="{{ $lineVars }}"
 	>
