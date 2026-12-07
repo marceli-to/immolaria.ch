@@ -23,7 +23,7 @@
 	$control = 'w-full appearance-none rounded-none border-0 border-b border-midnight/60 bg-transparent px-0 pt-0 pb-4 text-midnight transition-colors focus:border-midnight focus:outline-none aria-invalid:border-error aria-invalid:focus:border-error';
 @endphp
 
-<div {{ $attributes->class('group flex flex-col') }}>
+<div {{ $attributes->class('group flex flex-col lg:gap-8') }}>
 	<label
 		for="{{ $id }}"
 		class="opacity-80 group-has-[[aria-invalid=true]]:text-error group-has-[[aria-invalid=true]]:opacity-100"

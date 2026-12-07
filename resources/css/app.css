@@ -134,6 +134,12 @@
 		z-index: 0;
 	}
 
+	/* Header and footer stay on top: the photo column of Über uns and Ratgeber runs behind the nav. */
+	&::view-transition-group(site-header),
+	&::view-transition-group(site-footer) {
+		z-index: 2;
+	}
+
 	&::view-transition-image-pair(occasion-photo) {
 		overflow: clip;
 	}
@@ -176,6 +182,23 @@
 	&::view-transition-new(page-content),
 	&::view-transition-new(page-aside) {
 		animation: page-content-in-back 900ms var(--ease-slide) both;
+	}
+}
+
+/* Between occasions only the photo slides. The text fades out, then the new one in, so the two never
+   overlap; the rest of the page (the active pill) changes quickly. */
+:root:is([data-vt='occasion-forward'], [data-vt='occasion-back']) {
+	&::view-transition-old(root),
+	&::view-transition-new(root) {
+		animation-duration: 250ms;
+	}
+
+	&::view-transition-old(occasion-text) {
+		animation: fade-out 300ms ease-out both;
+	}
+
+	&::view-transition-new(occasion-text) {
+		animation: fade-in 400ms ease-out 400ms both;
 	}
 }
 
@@ -231,27 +254,40 @@
 	}
 }
 
+/* Content and aside move by the screen width (vw), not their own: the aside is only 2/5 wide. */
 @keyframes page-content-out {
 	to {
-		transform: translateX(-140%);
+		transform: translateX(-140vw);
 	}
 }
 
 @keyframes page-content-in {
 	from {
-		transform: translateX(140%);
+		transform: translateX(140vw);
 	}
 }
 
 @keyframes page-content-out-back {
 	to {
-		transform: translateX(140%);
+		transform: translateX(140vw);
 	}
 }
 
 @keyframes page-content-in-back {
 	from {
-		transform: translateX(-140%);
+		transform: translateX(-140vw);
+	}
+}
+
+@keyframes fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
 	}
 }
 
