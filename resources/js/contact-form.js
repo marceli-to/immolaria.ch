@@ -19,11 +19,12 @@ function loadTurnstile() {
 	document.head.append(script);
 }
 
-export default () => ({
+/** initialErrors: the errors Laravel flashed after a post without JavaScript. */
+export default (initialErrors = {}) => ({
 	sending: false,
 	sent: false,
 	name: '',
-	errors: {},
+	errors: initialErrors,
 	failed: false,
 
 	init() {
@@ -82,6 +83,11 @@ export default () => ({
 
 	error(field) {
 		return this.errors[field]?.[0] ?? '';
+	},
+
+	/** Editing a field takes its error back: the label returns. */
+	clear(field) {
+		delete this.errors[field];
 	},
 
 	resetChallenge() {

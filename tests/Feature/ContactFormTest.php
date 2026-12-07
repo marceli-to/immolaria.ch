@@ -139,6 +139,31 @@ class ContactFormTest extends TestCase
 		$this->get('/kontakt')->assertSee('Vielen Dank für Ihre Anfrage.');
 	}
 
+	public function test_without_javascript_an_error_takes_the_place_of_the_label(): void
+	{
+		$this->turnstile(true);
+
+		$this->from('/kontakt')->post('/kontakt', $this->input(['name' => '']))->assertRedirect('/kontakt');
+
+		$this->get('/kontakt')
+			->assertSee('>Bitte geben Sie Ihren Namen an.</label>', false)
+			->assertSee('>E-Mail</label>', false)
+			->assertSee('aria-invalid="true"', false);
+	}
+
+	public function test_the_first_salutation_is_preselected(): void
+	{
+		$html = $this->get('/kontakt')->getContent();
+
+		preg_match('#<select\s+id="kontakt-salutation".*?</select>#s', $html, $salutation);
+		preg_match('#<select\s+id="kontakt-property_type".*?</select>#s', $html, $type);
+
+		// No empty option, so the browser selects «Frau»; the property type keeps its empty start.
+		$this->assertStringNotContainsString('<option value="">', $salutation[0]);
+		$this->assertMatchesRegularExpression('#^<select.*?>\s*<option value="Frau"#s', $salutation[0]);
+		$this->assertStringContainsString('<option value="">', $type[0]);
+	}
+
 	public function test_the_form_is_rate_limited(): void
 	{
 		Mail::fake();

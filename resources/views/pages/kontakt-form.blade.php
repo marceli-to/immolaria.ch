@@ -7,7 +7,7 @@
 	$types = collect(config('immolaria.prices'))->pluck('type')->all();
 @endphp
 
-<div x-data="contactForm" class="min-w-0 flex-1">
+<div x-data="contactForm(@js((object) $errors->getMessages()))" class="min-w-0 flex-1">
 	@if (session('contact_sent'))
 		<div role="status" class="flex flex-col gap-8">
 			<p class="text-lead">Vielen Dank für Ihre Anfrage.</p>
@@ -20,19 +20,19 @@
 			x-show="! sent"
 			@submit.prevent="submit"
 			novalidate
-			class="flex flex-col gap-16"
+			class="flex flex-col gap-24"
 		>
 			@csrf
 
-			<div class="flex flex-col gap-16 sm:flex-row sm:gap-20">
-				<x-contact-field name="salutation" label="Anrede" type="select" :options="App\Http\Requests\ContactRequest::SALUTATIONS" class="sm:w-120" />
+			<div class="flex flex-col gap-24 sm:flex-row sm:gap-20">
+				<x-contact-field name="salutation" label="Anrede" type="select" :options="App\Http\Requests\ContactRequest::SALUTATIONS" :empty="false" class="sm:w-120" />
 				<x-contact-field name="name" label="Vorname und Name" autocomplete="name" required class="flex-1" />
 			</div>
-			<div class="flex flex-col gap-16 sm:flex-row sm:gap-20">
+			<div class="flex flex-col gap-24 sm:flex-row sm:gap-20">
 				<x-contact-field name="email" label="E-Mail" type="email" autocomplete="email" required class="flex-1" />
 				<x-contact-field name="phone" label="Telefon" type="tel" autocomplete="tel" class="flex-1" />
 			</div>
-			<div class="flex flex-col gap-16 sm:flex-row sm:gap-20">
+			<div class="flex flex-col gap-24 sm:flex-row sm:gap-20">
 				<x-contact-field name="street" label="Strasse und Nr." autocomplete="street-address" class="flex-1" />
 				<div class="flex gap-20">
 					<x-contact-field name="zip" label="PLZ" autocomplete="postal-code" inputmode="numeric" class="w-80" />
