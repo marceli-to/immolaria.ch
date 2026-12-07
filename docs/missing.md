@@ -17,4 +17,9 @@ What's still needed before go-live. Tick it off here and note it in `docs/progre
 - [ ] **Server `.env`**: `APP_ENV` (staging / production), `APP_URL`, `APP_KEY`, SMTP for the sending address (`MAIL_*`, `MAIL_FROM_ADDRESS=website@immolaria.ch`), `IMMOLARIA_CONTACT_RECIPIENT` if not fb@immolaria.ch.
 - [ ] **Mailbox / SMTP** for fb@immolaria.ch and the sender address (Marcel).
 - [ ] **Cloudflare Turnstile widget** for immolaria.ch and staging.immolaria.ch; keys in the server `.env`.
+- [ ] **Database migration** on the server after each deploy that brings one (`php artisan migrate`): the contact form needs `first_name`.
 - [ ] **Go-live check**: contact form sends and arrives, OG image and favicon show, sitemap and robots.txt point to https://immolaria.ch, page transitions in Chrome and Safari.
+
+## Open in the build
+
+- [ ] **Kontakt keyhole on tablets**: the mobile scene sits in a 400px block, but scales with the width; at 768 its top is cut off. Let the block's height scale too?

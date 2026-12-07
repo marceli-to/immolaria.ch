@@ -4,12 +4,24 @@ What has been done, newest first. What's still open is in `docs/missing.md`.
 
 ## 2026-12-07
 
+### Review round: form, keyholes, transitions, type
+
+- Spacing test (`SpacingRhythmTest`) also checks positions, translate, underline / outline offsets and bracket values in px / rem; 2, 6 and 10px are allowed for narrow things.
+- Keyhole outlines: 1px non-scaling stroke at every size (was Figma's inside stroke, which grew with the screen height). The outline image no longer gets shrunk by `max-width: 100%` on phones.
+- Contact form: Anrede (left half), Vorname | Name, Strasse full width, PLZ | Ort on one two-column grid. New column `first_name` (migration `2026_12_07_120000`; `name` is now the surname). Short errors («Name fehlt», «E-Mail ungültig», «Sicherheitsprüfung fehlt» …).
+- Kontakt: footer white from lg (new `footer-tone` on the layout, tone `light-lg`). Kontakt keyhole: the window is split into `fenster-kontakt-aussen` (left out of the 10px blur) and `fenster-kontakt-innen` (its own lighter 4px frost, `keyhole-scene` prop `inner`).
+- Impressum / Datenschutz: no rule under the title.
+- Mobile menu: scrolls only when it doesn't fit (no second scrollbar beside the page's).
+- Home on small screens: the keyhole scene is anchored to the accreditations block below its gap (CSS anchor positioning; the old bottom placement is the fallback), 32px from the button and the accreditations at every width. The photo around the keyhole shows at 1.4× its desktop scale, grown around the window, and fades into the same photo blurred behind the page. The window ends flat between the ends of the outline.
+- Page transitions: leaving a scrolled page (the footer links of the legal pages) is a plain fade-out / fade-in of the whole page; the slide moved header, footer and content by the scroll distance.
+- Big headings a little tighter: 2xl 34/38, 3xl 44/47, 4xl 56/60, 5xl 72/75, 6xl 95/98.
+
 ### Scaffold from valtoris.ch and the whole site
 
 - Copied valtoris.ch (code only), removed its content (one-pager sections, team, vCards, reveal script, Jost), renamed config, mail theme and env keys to immolaria.
 - Mobile proposal on the Figma page «Mobile (Vorschlag)» (`175:2`): pages stacked vertically. The distorted keyhole on Leistungen was dropped; the Ratgeber pills stack in a column.
 - Pages: Start, Leistungen, Über uns, Ratgeber (one URL per occasion), Kontakt, Impressum, Datenschutz. Separate documents with CSS cross-document view transitions in place of the prototype's horizontal slider (direction from the nav order).
-- Keyhole scenes (Start, Kontakt) built from the original photos: `backdrop-filter` blur masked by the keyhole window, the white outline on top, positioned in design pixels and scaled to the screen height. On mobile the keyhole is anchored from the bottom.
+- Keyhole scenes (Start, Kontakt) built from the original photos: `backdrop-filter` blur masked by the keyhole window, the white outline on top, positioned in design pixels and scaled to the screen height.
 - Contact form with the design's fields (Anrede, Name, E-Mail, Telefon, address of the property, Objektart, Nachricht), Turnstile, mail to fb@immolaria.ch.
 - Generated favicons, mail logo and OG image (`npm run icons`, `npm run og-image`). Sitemap, llms.txt, webmanifest.
 - `npm run screenshots` (from the immosite starter, Playwright with the installed Chrome) at 390/768/1024/1280/1440.
