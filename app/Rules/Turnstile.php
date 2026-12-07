@@ -21,7 +21,7 @@ class Turnstile implements ValidationRule
 	public function validate(string $attribute, mixed $value, Closure $fail): void
 	{
 		if (! is_string($value) || $value === '') {
-			$fail('Bitte bestätigen Sie, dass Sie kein Roboter sind.');
+			$fail('Sicherheitsprüfung fehlt');
 
 			return;
 		}
@@ -36,13 +36,13 @@ class Turnstile implements ValidationRule
 				]));
 		} catch (\Throwable $e) {
 			Log::warning('Turnstile verification failed', ['error' => $e->getMessage()]);
-			$fail('Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuchen Sie es noch einmal.');
+			$fail('Sicherheitsprüfung fehlgeschlagen');
 
 			return;
 		}
 
 		if (! $response->json('success')) {
-			$fail('Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuchen Sie es noch einmal.');
+			$fail('Sicherheitsprüfung fehlgeschlagen');
 		}
 	}
 }

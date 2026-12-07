@@ -8,7 +8,7 @@
 @if ($m->salutation)
 Anrede:        {!! $m->salutation !!}
 @endif
-Name:          {!! $m->name !!}
+Name:          {!! $m->fullName() !!}
 E-Mail:        {!! $m->email !!}
 @if ($m->phone)
 Telefon:       {!! $m->phone !!}

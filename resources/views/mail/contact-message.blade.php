@@ -6,7 +6,7 @@
 	$m = $contactMessage;
 	$rows = array_filter([
 		'Anrede' => e($m->salutation),
-		'Name' => e($m->name),
+		'Name' => e($m->fullName()),
 		'E-Mail' => '<a href="mailto:'.e($m->email).'">'.e($m->email).'</a>',
 		'Telefon' => $m->phone ? '<a href="tel:'.e(preg_replace('/[^\d+]/', '', $m->phone)).'">'.e($m->phone).'</a>' : null,
 		'Liegenschaft' => e($m->propertyAddress()),

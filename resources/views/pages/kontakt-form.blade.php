@@ -1,7 +1,7 @@
 {{--
 	The enquiry form. With JavaScript it posts in the background (resources/js/contact-form.js) and
 	swaps itself for the thank-you note; without, the page reloads with errors or the note.
-	Name and e-mail are required; the design marks nothing, so the errors say so when it matters.
+	First name, surname and e-mail are required; the design marks nothing, so the errors say so when it matters.
 --}}
 @php
 	$types = collect(config('immolaria.prices'))->pluck('type')->all();
@@ -24,20 +24,23 @@
 		>
 			@csrf
 
-			<div class="flex flex-col gap-24 sm:flex-row sm:gap-20">
-				<x-contact-field name="salutation" label="Anrede" type="select" :options="App\Http\Requests\ContactRequest::SALUTATIONS" :empty="false" class="sm:w-120" />
-				<x-contact-field name="name" label="Vorname und Name" autocomplete="name" required class="flex-1" />
+			{{-- Two columns from sm: Anrede takes the left one, so it lines up with Vorname, E-Mail and PLZ. --}}
+			<div class="grid gap-24 sm:grid-cols-2 sm:gap-x-20">
+				<x-contact-field name="salutation" label="Anrede" type="select" :options="App\Http\Requests\ContactRequest::SALUTATIONS" :empty="false" />
 			</div>
-			<div class="flex flex-col gap-24 sm:flex-row sm:gap-20">
-				<x-contact-field name="email" label="E-Mail" type="email" autocomplete="email" required class="flex-1" />
-				<x-contact-field name="phone" label="Telefon" type="tel" autocomplete="tel" class="flex-1" />
+			<div class="grid gap-24 sm:grid-cols-2 sm:gap-x-20">
+				<x-contact-field name="first_name" label="Vorname" autocomplete="given-name" required />
+				<x-contact-field name="name" label="Name" autocomplete="family-name" required />
 			</div>
-			<div class="flex flex-col gap-24 sm:flex-row sm:gap-20">
-				<x-contact-field name="street" label="Strasse und Nr." autocomplete="street-address" class="flex-1" />
-				<div class="flex gap-20">
-					<x-contact-field name="zip" label="PLZ" autocomplete="postal-code" inputmode="numeric" class="w-80" />
-					<x-contact-field name="city" label="Ort" autocomplete="address-level2" class="flex-1 sm:w-120 sm:flex-none" />
-				</div>
+			<div class="grid gap-24 sm:grid-cols-2 sm:gap-x-20">
+				<x-contact-field name="email" label="E-Mail" type="email" autocomplete="email" required />
+				<x-contact-field name="phone" label="Telefon" type="tel" autocomplete="tel" />
+			</div>
+			<x-contact-field name="street" label="Strasse und Nr." autocomplete="street-address" />
+			{{-- PLZ and Ort side by side on phones too, the PLZ narrower there. --}}
+			<div class="grid grid-cols-3 gap-x-20 sm:grid-cols-2">
+				<x-contact-field name="zip" label="PLZ" autocomplete="postal-code" inputmode="numeric" />
+				<x-contact-field name="city" label="Ort" autocomplete="address-level2" class="col-span-2 sm:col-span-1" />
 			</div>
 			<x-contact-field name="property_type" label="Objektart" type="select" :options="$types" />
 			<x-contact-field name="message" label="Ihre Nachricht" type="textarea" />

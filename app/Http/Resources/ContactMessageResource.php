@@ -17,7 +17,7 @@ class ContactMessageResource extends JsonResource
 	public function toArray(Request $request): array
 	{
 		return [
-			'name' => $this->name,
+			'name' => $this->fullName(),
 			'received_at' => $this->created_at->toIso8601String(),
 		];
 	}

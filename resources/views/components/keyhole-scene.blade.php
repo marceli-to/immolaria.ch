@@ -10,6 +10,10 @@
 	window: [svg, x, y, w, h] of the sharp window
 	bottom: on small screens, the outline's bottom edge this many design pixels above the bottom of
 	        the page (null: placed as on wide screens)
+	anchor: [name, above, below, gap]: on small screens, the scene follows the element with that
+	        anchor-name (see keyhole-anchored in app.css), where anchor positioning is supported; bottom
+	        is the fallback. The photo box reaches above / below design pixels above / below the
+	        anchor's top edge, the outline's bottom edge gap design pixels above it.
 	The slot holds the overlays drawn above the photo and below the blur.
 --}}
 @props([
@@ -20,6 +24,7 @@
 	'line',
 	'window',
 	'bottom' => null,
+	'anchor' => null,
 	'eager' => false,
 ])
 
@@ -38,9 +43,16 @@
 		$lineVars .= ' --b: '.($bottom - $pad).';';
 		$windowVars .= ' --b: '.($bottom + ($ly + $lh) - ($wy + $wh)).';';
 	}
+
+	// Anchored: the artwork moves by --dy, so the outline's bottom edge lands gap above the anchor.
+	$anchorVars = null;
+	if ($anchor !== null) {
+		[$anchorName, $above, $below, $gap] = $anchor;
+		$anchorVars = "--anchor: {$anchorName}; --above: {$above}; --span: ".($above + $below).'; --anchor-dy: '.($above - $gap - $lh - $ly).';';
+	}
 @endphp
 
-<div {{ $attributes->class('absolute inset-0') }}>
+<div {{ $attributes->class(['absolute inset-0', 'keyhole-anchored' => $anchor !== null]) }} @if ($anchorVars) style="{{ $anchorVars }}" @endif>
 	<x-picture :name="$photo" :alt="$alt" :loading="$eager ? 'eager' : 'lazy'" sizes="100vw" class="absolute inset-0" img-class="size-full object-cover {{ $focus }}" />
 
 	{{ $slot }}

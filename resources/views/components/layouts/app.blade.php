@@ -5,12 +5,14 @@
 
 	page:  the key of the page in config('immolaria.pages'), for the active link (null for legal pages)
 	tone:  'light' for white header details and footer on a photo (Home), 'dark' otherwise
+	footer-tone: the footer's tone where it differs from the page's (see site-footer)
 --}}
 @props([
 	'title' => 'Immolaria – Immobilienbewertung',
 	'description' => 'Unabhängige Immobilienbewertungen mit Besichtigung vor Ort – für private Eigentümer, Erben, Käufer, Banken und Behörden. Immolaria GmbH, Hittnau (ZH).',
 	'page' => null,
 	'tone' => 'dark',
+	'footerTone' => null,
 ])
 
 @php
@@ -88,7 +90,10 @@
 		Both pages work out where the visitor goes: to a page further right in the navigation is
 		forward, further left is back, another Ratgeber occasion is occasion-forward / -back. That
 		lands in html[data-vt], which names the parts that move (app.css). Anything else (a reload,
-		the same page, a narrow screen, reduced motion) skips the transition.
+		the same page, a narrow screen, reduced motion) skips the transition. Leaving a page that is
+		scrolled (to the footer of a legal page, say) is a plain cross-fade: the header, the footer and
+		the content would otherwise slide by the scroll distance. The old page tells the new one in
+		sessionStorage, so both pick the same kind.
 	--}}
 	<script>
 		(() => {
@@ -115,16 +120,25 @@
 				return b.occasion > a.occasion ? 'occasion-forward' : 'occasion-back';
 			};
 
-			const run = (transition, from, to) => {
+			const run = (transition, from, to, scrolled) => {
 				if (! transition) return;
-				const type = kind(from, to);
+				let type = kind(from, to);
 				if (! type) return transition.skipTransition();
+				if (scrolled) type = 'fade';
 				document.documentElement.dataset.vt = type;
 				transition.finished.finally(() => delete document.documentElement.dataset.vt);
 			};
 
-			addEventListener('pageswap', (event) => run(event.viewTransition, location.href, event.activation?.entry?.url));
-			addEventListener('pagereveal', (event) => run(event.viewTransition, window.navigation?.activation?.from?.url ?? document.referrer, location.href));
+			addEventListener('pageswap', (event) => {
+				const scrolled = scrollY > 0;
+				sessionStorage.setItem('vt-scrolled', scrolled ? '1' : '');
+				run(event.viewTransition, location.href, event.activation?.entry?.url, scrolled);
+			});
+			addEventListener('pagereveal', (event) => {
+				const scrolled = sessionStorage.getItem('vt-scrolled') === '1';
+				sessionStorage.removeItem('vt-scrolled');
+				run(event.viewTransition, window.navigation?.activation?.from?.url ?? document.referrer, location.href, scrolled);
+			});
 		})();
 	</script>
 
@@ -166,7 +180,7 @@
 			</div>
 		@endisset
 
-		<x-site-footer :tone="$tone" />
+		<x-site-footer :tone="$footerTone ?? $tone" />
 	</div>
 </body>
 </html>

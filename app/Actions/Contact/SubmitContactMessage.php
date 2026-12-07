@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Mail;
  */
 class SubmitContactMessage
 {
-	/** @param  array{salutation?: ?string, name: string, email: string, phone?: ?string, street?: ?string, zip?: ?string, city?: ?string, property_type?: ?string, message?: ?string}  $attributes */
+	/** @param  array{salutation?: ?string, first_name: string, name: string, email: string, phone?: ?string, street?: ?string, zip?: ?string, city?: ?string, property_type?: ?string, message?: ?string}  $attributes */
 	public function execute(array $attributes): ContactMessage
 	{
 		$message = ContactMessage::create($attributes);

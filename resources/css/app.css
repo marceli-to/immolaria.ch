@@ -161,6 +161,24 @@
 	--vt-shift: -64px;
 }
 
+/*
+	From a scrolled page only the whole page changes, nothing keeps its place across the scroll: the
+	old page fades out quickly, then the new one in, so the two texts barely overlap.
+*/
+:root[data-vt='fade'] {
+	:is(.site-header, .site-footer) {
+		view-transition-name: none;
+	}
+
+	&::view-transition-old(root) {
+		animation: fade-out 200ms ease-in both;
+	}
+
+	&::view-transition-new(root) {
+		animation: fade-in 350ms ease-out 120ms both;
+	}
+}
+
 /* The content leaves quickly and the new one settles in: they barely overlap. */
 :root:is([data-vt='forward'], [data-vt='back']) {
 	&::view-transition-old(page-content) {
@@ -315,7 +333,7 @@
 @utility keyhole-place {
 	position: absolute;
 	left: calc(100cqw - (1440 - var(--x)) * var(--u));
-	top: calc(var(--y) * var(--u));
+	top: calc((var(--y) + var(--dy, 0)) * var(--u));
 	width: calc(var(--w) * var(--u));
 	height: calc(var(--h) * var(--u));
 	/* Wider than the screen on phones: the reset's max-width: 100% on img would shrink the artwork. */
@@ -336,7 +354,7 @@
 	mask-repeat: no-repeat;
 	mask-position:
 		0 0,
-		left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc(var(--y) * var(--u));
+		left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy, 0)) * var(--u));
 	mask-size:
 		100% 100%,
 		calc(var(--w) * var(--u)) calc(var(--h) * var(--u));
@@ -347,4 +365,42 @@
 	mask-position:
 		0 0,
 		left calc(100cqw - (1440 - var(--x)) * var(--u)) bottom calc(var(--b) * var(--u));
+}
+
+/*
+	Home on small screens: the keyhole sits in a gap in the content, whose place depends on how the text
+	above it wraps. The scene (photo, blur, outline) is a box anchored to the element below the gap
+	(keyhole-scene anchor): --above design pixels above its top, --span tall, the artwork moved down by
+	--dy. For the anchor to reach the scene, the page background stops being a containing block and the
+	page clips the box instead. Without anchor positioning the scene stays placed from the bottom.
+*/
+@media (width < 64rem) {
+	@supports (anchor-name: --a) {
+		.page-frame:has(.keyhole-anchored) {
+			overflow: clip;
+
+			> .page-bg {
+				position: static;
+			}
+		}
+
+		.keyhole-anchored {
+			--dy: var(--anchor-dy);
+			position-anchor: var(--anchor);
+			inset: auto 0;
+			top: calc(anchor(top) - var(--above) * var(--u));
+			height: calc(var(--span) * var(--u));
+
+			.keyhole-place {
+				top: calc((var(--y) + var(--dy)) * var(--u));
+				bottom: auto;
+			}
+
+			.keyhole-blur {
+				mask-position:
+					0 0,
+					left calc(100cqw - (1440 - var(--x)) * var(--u)) top calc((var(--y) + var(--dy)) * var(--u));
+			}
+		}
+	}
 }

@@ -19,7 +19,8 @@ class ContactFormTest extends TestCase
 	{
 		return array_merge([
 			'salutation' => 'Frau',
-			'name' => 'Anna Muster',
+			'first_name' => 'Anna',
+			'name' => 'Muster',
 			'email' => 'anna@example.ch',
 			'phone' => '+41 79 123 45 67',
 			'street' => 'Dorfstrasse 4',
@@ -72,7 +73,7 @@ class ContactFormTest extends TestCase
 			->assertSeeInHtml('Wir möchten unser Haus verkaufen.');
 	}
 
-	public function test_only_name_and_email_are_required(): void
+	public function test_only_the_names_and_email_are_required(): void
 	{
 		Mail::fake();
 		$this->turnstile(true);
@@ -91,10 +92,10 @@ class ContactFormTest extends TestCase
 	{
 		$this->turnstile(true);
 
-		$this->postJson('/kontakt', $this->input(['name' => ' ', 'email' => 'nope', 'salutation' => 'Dr.', 'property_type' => 'Schloss']))
+		$this->postJson('/kontakt', $this->input(['first_name' => '', 'name' => ' ', 'email' => 'nope', 'salutation' => 'Dr.', 'property_type' => 'Schloss']))
 			->assertUnprocessable()
-			->assertJsonValidationErrors(['name', 'email', 'salutation', 'property_type'])
-			->assertJsonPath('errors.email.0', 'Diese E-Mail-Adresse sieht nicht richtig aus.');
+			->assertJsonValidationErrors(['first_name', 'name', 'email', 'salutation', 'property_type'])
+			->assertJsonPath('errors.email.0', 'E-Mail ungültig');
 
 		$this->assertDatabaseEmpty('contact_messages');
 	}
@@ -146,7 +147,7 @@ class ContactFormTest extends TestCase
 		$this->from('/kontakt')->post('/kontakt', $this->input(['name' => '']))->assertRedirect('/kontakt');
 
 		$this->get('/kontakt')
-			->assertSee('>Bitte geben Sie Ihren Namen an.</label>', false)
+			->assertSee('>Name fehlt</label>', false)
 			->assertSee('>E-Mail</label>', false)
 			->assertSee('aria-invalid="true"', false);
 	}

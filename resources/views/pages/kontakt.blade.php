@@ -13,7 +13,7 @@
 	];
 @endphp
 
-<x-layouts.app page="kontakt" title="Kontakt – Immolaria" description="Offerte anfragen oder Termin vereinbaren: Immolaria GmbH, Erlenstrasse 11, 8335 Hittnau, 044 515 20 25, fb@immolaria.ch.">
+<x-layouts.app page="kontakt" footer-tone="light-lg" title="Kontakt – Immolaria" description="Offerte anfragen oder Termin vereinbaren: Immolaria GmbH, Erlenstrasse 11, 8335 Hittnau, 044 515 20 25, fb@immolaria.ch.">
 	<x-slot:background>
 		<div class="bg-light absolute inset-0 lg:hidden"></div>
 		<x-keyhole-scene class="max-lg:hidden" eager :photo="$scene['photo']" :blur="$scene['blur']" :line="$scene['line']" :window="$scene['window']" focus="object-right">

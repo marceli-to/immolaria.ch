@@ -47,8 +47,9 @@
 	</div>
 
 	{{--
-		The menu keeps its own scrollbar where the page has one and contains its scrolling, so the page
-		behind it is never locked (no overflow: hidden on html): nothing shifts when it opens or closes.
+		The page behind the menu is never locked (no overflow: hidden on html), so nothing shifts when it
+		opens or closes; the page keeps its scrollbar beside it. The menu only scrolls when it doesn't fit
+		(a phone held sideways), and then contains its scrolling.
 	--}}
 	<div
 		id="menu"
@@ -59,7 +60,7 @@
 		role="dialog"
 		aria-modal="true"
 		aria-label="Menü"
-		class="fixed inset-0 z-50 flex flex-col justify-between overflow-y-scroll overscroll-contain bg-midnight text-white lg:hidden"
+		class="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto overscroll-contain bg-midnight text-white lg:hidden"
 	>
 		<div class="flex flex-col gap-48">
 			{{-- Same box as the header row above, so the logo stays put when the menu opens. --}}

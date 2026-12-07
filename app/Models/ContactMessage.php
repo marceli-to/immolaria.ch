@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * An enquiry sent with the contact form. `mailed_at` stays empty when the email to
+ * An enquiry sent with the contact form; `name` is the surname. `mailed_at` stays empty when the email to
  * Immolaria failed, so those can be found and passed on by hand.
  */
-#[Fillable(['salutation', 'name', 'email', 'phone', 'street', 'zip', 'city', 'property_type', 'message', 'mailed_at'])]
+#[Fillable(['salutation', 'first_name', 'name', 'email', 'phone', 'street', 'zip', 'city', 'property_type', 'message', 'mailed_at'])]
 class ContactMessage extends Model
 {
 	protected function casts(): array
@@ -17,6 +17,12 @@ class ContactMessage extends Model
 		return [
 			'mailed_at' => 'datetime',
 		];
+	}
+
+	/** First name and surname (messages from before the split have only `name`, the full name). */
+	public function fullName(): string
+	{
+		return trim("{$this->first_name} {$this->name}");
 	}
 
 	/** The address of the property, on one line, or null when none was given. */

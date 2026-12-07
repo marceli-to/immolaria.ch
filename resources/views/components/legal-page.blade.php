@@ -9,7 +9,7 @@
 	<x-page-text gap="gap-40">
 		<x-slot:title>{{ $title }}</x-slot:title>
 
-		<div class="flex max-w-640 flex-col gap-32 border-t border-glacier pt-32">
+		<div class="flex max-w-640 flex-col gap-32">
 			{{ $slot }}
 		</div>
 	</x-page-text>

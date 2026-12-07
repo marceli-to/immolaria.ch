@@ -12,7 +12,8 @@ class ContactMailTest extends TestCase
 	{
 		$contactMessage = new ContactMessage([
 			'salutation' => 'Frau',
-			'name' => 'Andrea Muster',
+			'first_name' => 'Andrea',
+			'name' => 'Muster',
 			'email' => 'andrea@example.ch',
 			'phone' => '+41 79 123 45 67',
 			'street' => 'Dorfstrasse 4',
