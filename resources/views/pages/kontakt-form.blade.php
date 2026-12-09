@@ -56,7 +56,7 @@
 				<p class="text-xs text-error empty:hidden" x-text="error('cf-turnstile-response')">@error('cf-turnstile-response'){{ $message }}@enderror</p>
 			</div>
 
-			<x-button type="submit" ::disabled="sending">
+			<x-button variant="solid" type="submit" ::disabled="sending">
 				<span x-show="! sending">Anfrage senden</span>
 				<span x-show="sending" x-cloak>Wird gesendet …</span>
 			</x-button>

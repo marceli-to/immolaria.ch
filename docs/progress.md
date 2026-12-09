@@ -4,6 +4,12 @@ What has been done, newest first. What's still open is in `docs/missing.md`.
 
 ## 2026-12-09
 
+### Review on a MacBook (short window)
+
+- Kontakt from 1024: the photo was stretched over the whole page (taller than the screen because of the form), so on a short window the keyhole showed sky and the house sat below the fold; even at 1440 × 900 the crop was off. Now the photo lies on the 1440 × 900 frame itself (`keyhole-framed`), so the keyhole always shows the crop of the design, and the scene stays in view while the form scrolls (`keyhole-scene` prop `stage`: a sticky stage one screen high). The frame fits the screen (`100svh`, no 720px minimum); where the screen is wider or taller than the frame, the photo fades into a copy of itself behind it. `page-bg` is `overflow-clip` instead of `overflow-hidden`, so sticky works inside it.
+- Contact form: the submit button is filled Midnight with white text, no border (`x-button` variant `solid`); the outline got lost on the photo.
+- Home: the photo preload comes from `<x-picture preload>` with the picture's own srcset and sizes (the hand-written one offered other widths, so the preloaded file went unused on retina screens and phones).
+
 ### Deployment and mail
 
 - Leistungen: note under the price table «Preise netto (nicht MwSt-pflichtig, Kleinunternehmen)» (`prices_note` in the config).

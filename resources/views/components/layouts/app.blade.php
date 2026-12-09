@@ -164,7 +164,7 @@
 	<a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-12 focus:left-12 focus:z-50 focus:bg-white focus:px-16 focus:py-8">Zum Inhalt springen</a>
 
 	<div class="page-frame relative isolate flex min-h-svh flex-col overflow-x-clip lg:min-h-[max(100svh,720px)]">
-		<div class="page-bg absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+		<div class="page-bg absolute inset-0 -z-10 overflow-clip" aria-hidden="true">
 			{{ $background ?? '' }}
 		</div>
 

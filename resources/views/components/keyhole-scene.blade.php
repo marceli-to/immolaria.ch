@@ -18,6 +18,10 @@
 	        photo shows at scale times its size in the 1440 × 900 frame, grown around the centre of the
 	        window, so the window shows about what it shows on wide screens; the box it fills fades out
 	        at the top and bottom into the same photo, blurred, behind the whole page.
+	stage:  the scene stays in view while the page scrolls (sticky, one screen high), with the photo
+	        laid on the frame itself (keyhole-framed) and filling the rest of the screen behind it, so
+	        the keyhole shows the crop of the design however long the page is (Kontakt). Set --u and
+	        --shift for a frame that fits the screen (100svh), not the page.
 	preload: preload the photo (the largest paint on load; the browser would only find it late)
 	The slot holds the overlays drawn above the photo and below the blur.
 --}}
@@ -33,6 +37,7 @@
 	'anchor' => null,
 	'eager' => false,
 	'preload' => false,
+	'stage' => false,
 ])
 
 @php
@@ -82,15 +87,20 @@
 @endif
 
 <div {{ $attributes->class(['absolute inset-0', 'keyhole-anchored' => $anchor !== null]) }} @if ($anchorVars) style="{{ $anchorVars }}" @endif>
+	@if ($stage)
+		<div class="sticky top-0 h-svh overflow-hidden">
+		{{-- Behind the frame, where the screen is wider or taller than it: the same file (same sizes). --}}
+		<x-picture :name="$photo" :loading="$eager ? 'eager' : 'lazy'" sizes="100vw" class="absolute inset-0" img-class="size-full object-cover object-right-bottom" />
+	@endif
 	<x-picture
 		:name="$photo"
 		:alt="$alt"
 		:loading="$eager ? 'eager' : 'lazy'"
 		:preload="$preload"
 		:sizes="$anchor !== null ? '(width < 64rem) '.round($pw / 7).'vw, 100vw' : '100vw'"
-		@class(['absolute inset-0', 'keyhole-photo' => $anchor !== null])
+		@class(['absolute inset-0' => ! $stage, 'keyhole-framed' => $stage, 'keyhole-photo' => $anchor !== null])
 		:style="$photoVars"
-		img-class="size-full object-cover {{ $focus }}"
+		img-class="size-full object-cover {{ $stage ? '' : $focus }}"
 	/>
 
 	{{ $slot }}
@@ -107,4 +117,7 @@
 		@class(['keyhole-place', 'max-lg:keyhole-from-bottom' => $bottom !== null])
 		style="{{ $lineVars }}"
 	>
+	@if ($stage)
+		</div>
+	@endif
 </div>

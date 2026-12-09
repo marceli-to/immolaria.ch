@@ -342,6 +342,24 @@
 	max-width: none;
 }
 
+/*
+	The photo laid on the frame itself (keyhole-scene stage), so the keyhole shows the crop of the
+	design whatever the size of the screen. Where the screen is wider (left) or taller (above) than
+	the frame, it fades out over at most 200 design pixels into the photo behind it, which fills the
+	rest; where the frame reaches the edge there is nothing to fade.
+*/
+@utility keyhole-framed {
+	position: absolute;
+	left: calc(100cqw - 1440 * var(--u));
+	top: var(--shift, 0px);
+	width: calc(1440 * var(--u));
+	height: calc(900 * var(--u));
+	mask-image:
+		linear-gradient(to right, transparent, #000 min(200 * var(--u), 100cqw - 1440 * var(--u))),
+		linear-gradient(to bottom, transparent, #000 min(200 * var(--u), var(--shift, 0px)));
+	mask-composite: intersect;
+}
+
 @utility keyhole-from-bottom {
 	top: auto;
 	bottom: calc(var(--b) * var(--u));
