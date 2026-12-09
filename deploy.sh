@@ -20,9 +20,8 @@ esac
 HOST=${DEPLOY_HOST:-immolaria.ch@46.231.204.167}
 PORT=${DEPLOY_PORT:-2121}
 DEST=${DEPLOY_PATH:-$DEFAULT_DEST}
-# PHP binary on the server. Over SSH the default `php` may be older than the site's; as on valtoris (same setup),
-# the Plesk build is used. Override with DEPLOY_PHP.
-REMOTE_PHP=${DEPLOY_PHP:-/opt/plesk/php/tuxcare-php-8.5/bin/php}
+# PHP binary on the server: the default `php` over SSH is Plesk's 8.4 (composer.json needs ^8.3). Override with DEPLOY_PHP.
+REMOTE_PHP=${DEPLOY_PHP:-php}
 
 if [[ -z $HOST || -z $DEST ]]; then
 	echo "Set HOST and DEST in deploy.sh (or DEPLOY_HOST / DEPLOY_PATH) first."

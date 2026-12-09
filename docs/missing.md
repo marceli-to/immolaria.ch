@@ -13,7 +13,7 @@ What's still needed before go-live. Tick it off here and note it in `docs/progre
 ## Hosting (Plesk, staging.immolaria.ch)
 
 - [ ] **Hosting provider name** for the Datenschutz (`config/immolaria.php` → `hosting.name`; until then «auf einem Server in der Schweiz»).
-- [ ] **First deploy** with `deploy.sh` (immolaria.ch@46.231.204.167, port 2121, chrooted: /staging.immolaria.ch, /production.immolaria.ch): SSH key not yet authorised on the server; PHP binary assumed as on valtoris (`/opt/plesk/php/tuxcare-php-8.5/bin/php`), check with `ls /opt/plesk/php` over SSH.
+- [ ] **First deploy** with `deploy.sh` (immolaria.ch@46.231.204.167, port 2121, chrooted: /staging.immolaria.ch, /production.immolaria.ch): SSH key not yet authorised on the server. PHP over SSH is 8.4 (plain `php`).
 - [ ] **Server `.env`**: `APP_ENV` (staging / production), `APP_URL`, `APP_KEY`, SMTP for the sending address (`MAIL_*`, `MAIL_FROM_ADDRESS=website@immolaria.ch`), `IMMOLARIA_CONTACT_RECIPIENT` if not fb@immolaria.ch.
 - [ ] **Mailbox / SMTP** for fb@immolaria.ch and the sender address (Marcel).
 - [ ] **Cloudflare Turnstile widget** for immolaria.ch and staging.immolaria.ch; keys in the server `.env`.
