@@ -1,7 +1,7 @@
 /*
  * The Immolaria mail theme. Laravel inlines these rules into every element, because many email apps
- * drop <style> blocks; so this is plain CSS, not Tailwind. Colours and type follow app.css. Jost only
- * shows where it's installed (Apple Mail on a Mac with it); everywhere else Helvetica or Arial stands in.
+ * drop <style> blocks; so this is plain CSS, not Tailwind. Colours and type follow app.css. Inter only
+ * shows where it's installed; everywhere else Helvetica or Arial stands in.
  */
 
 body,
