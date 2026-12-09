@@ -12,7 +12,7 @@ What's still needed before go-live. Tick it off here and note it in `docs/progre
 
 ## Ours
 
-- [ ] **Home on very wide screens** (much wider than 16:10): the photo covers the screen, not the keyhole frame, so the house sits a little off the design in the keyhole. Kontakt's fix (`stage` / `keyhole-framed`) would do it.
+- [x] **Home on very wide screens** (much wider than 16:10): the photo covers the screen, not the keyhole frame, so the house sits a little off the design in the keyhole. Kontakt's fix (`stage` / `keyhole-framed`) would do it.
 
 ## Hosting (Plesk, staging.immolaria.ch)
 

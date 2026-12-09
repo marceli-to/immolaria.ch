@@ -22,6 +22,8 @@
 	        laid on the frame itself (keyhole-framed) and filling the rest of the screen behind it, so
 	        the keyhole shows the crop of the design however long the page is (Kontakt). Set --u and
 	        --shift for a frame that fits the screen (100svh), not the page.
+	framed: from 1024px, the photo laid on the frame (keyhole-framed) with the photo behind it, as with
+	        stage but without the sticky stage (Home: the page is one screen high)
 	preload: preload the photo (the largest paint on load; the browser would only find it late)
 	The slot holds the overlays drawn above the photo and below the blur.
 --}}
@@ -38,6 +40,7 @@
 	'eager' => false,
 	'preload' => false,
 	'stage' => false,
+	'framed' => false,
 ])
 
 @php
@@ -91,6 +94,8 @@
 		<div class="sticky top-0 h-svh overflow-hidden">
 		{{-- Behind the frame, where the screen is wider or taller than it: the same file (same sizes). --}}
 		<x-picture :name="$photo" :loading="$eager ? 'eager' : 'lazy'" sizes="100vw" class="absolute inset-0" img-class="size-full object-cover object-right-bottom" />
+	@elseif ($framed)
+		<x-picture :name="$photo" :loading="$eager ? 'eager' : 'lazy'" sizes="100vw" class="absolute inset-0 max-lg:hidden" img-class="size-full object-cover object-right-bottom" />
 	@endif
 	<x-picture
 		:name="$photo"
@@ -98,7 +103,7 @@
 		:loading="$eager ? 'eager' : 'lazy'"
 		:preload="$preload"
 		:sizes="$anchor !== null ? '(width < 64rem) '.round($pw / 7).'vw, 100vw' : '100vw'"
-		@class(['absolute inset-0' => ! $stage, 'keyhole-framed' => $stage, 'keyhole-photo' => $anchor !== null])
+		@class(['absolute inset-0' => ! $stage, 'keyhole-framed' => $stage, 'lg:keyhole-framed' => $framed, 'keyhole-photo' => $anchor !== null])
 		:style="$photoVars"
 		img-class="size-full object-cover {{ $stage ? '' : $focus }}"
 	/>

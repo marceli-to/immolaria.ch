@@ -5,6 +5,7 @@
 			photo="home"
 			eager
 			preload
+			framed
 			focus="object-[75%_50%] lg:object-right"
 			:blur="15"
 			:line="['schluesselloch-linie', 733, 114, 806, 788]"
