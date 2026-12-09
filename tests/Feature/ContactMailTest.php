@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class ContactMailTest extends TestCase
@@ -47,5 +48,15 @@ class ContactMailTest extends TestCase
 		$this->assertStringContainsString("Liegenschaft:  Dorfstrasse 4, 8335 Hittnau\n", $text);
 		$this->assertStringContainsString("Objektart:     Bauland\n", $text);
 		$this->assertStringContainsString("Guten Tag\n\nA & B\nAndrea", $text);
+	}
+
+	public function test_replies_go_to_the_sender_only_even_with_a_site_wide_reply_to(): void
+	{
+		config(['mail.default' => 'array', 'mail.reply_to' => ['address' => 'fb@immolaria.ch', 'name' => 'Immolaria GmbH']]);
+
+		Mail::to('fb@immolaria.ch')->send($this->mail('Guten Tag'));
+
+		$replyTo = Mail::mailer('array')->getSymfonyTransport()->messages()->first()->getOriginalMessage()->getReplyTo();
+		$this->assertSame(['andrea@example.ch'], array_map(fn ($address) => $address->getAddress(), $replyTo));
 	}
 }

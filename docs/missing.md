@@ -14,7 +14,7 @@ What's still needed before go-live. Tick it off here and note it in `docs/progre
 
 - [ ] **Hosting provider name** for the Datenschutz (`config/immolaria.php` → `hosting.name`; until then «auf einem Server in der Schweiz»).
 - [ ] **First deploy** with `deploy.sh` (immolaria.ch@46.231.204.167, port 2121, chrooted: /staging.immolaria.ch, /production.immolaria.ch): SSH key not yet authorised on the server. PHP over SSH is 8.4 (plain `php`).
-- [ ] **Server `.env`**: `APP_ENV` (staging / production), `APP_URL`, `APP_KEY`, SMTP for the sending address (`MAIL_*`, `MAIL_FROM_ADDRESS=website@immolaria.ch`), `IMMOLARIA_CONTACT_RECIPIENT` if not fb@immolaria.ch.
+- [ ] **Server `.env`**: `APP_ENV` (staging / production), `APP_URL`, `APP_KEY`, SMTP at Webkeeper (`mail.webkeeper.ch`, 465, `MAIL_SCHEME=smtps`) for the mailbox no-reply@immolaria.ch, `MAIL_REPLY_TO_ADDRESS=fb@immolaria.ch`, `IMMOLARIA_CONTACT_RECIPIENT` if not fb@immolaria.ch.
 - [ ] **Mailbox / SMTP** for fb@immolaria.ch and the sender address (Marcel).
 - [ ] **Cloudflare Turnstile widget** for immolaria.ch and staging.immolaria.ch; keys in the server `.env`.
 - [ ] **Database migration** on the server after each deploy that brings one (`php artisan migrate`): the contact form needs `first_name`.

@@ -115,6 +115,12 @@ return [
 		'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
 	],
 
+	// Replies to the site's mails go to Immolaria, not to the sending address (no-reply@).
+	'reply_to' => [
+		'address' => env('MAIL_REPLY_TO_ADDRESS'),
+		'name' => env('MAIL_REPLY_TO_NAME'),
+	],
+
 	// Markdown mails use the immolaria theme and frame in resources/views/vendor/mail.
 	'markdown' => [
 		'theme' => 'immolaria',
