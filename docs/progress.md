@@ -2,6 +2,15 @@
 
 What has been done, newest first. What's still open is in `docs/missing.md`.
 
+## 2026-12-09
+
+### Deployment and mail
+
+- Leistungen: note under the price table «Preise netto (nicht MwSt-pflichtig, Kleinunternehmen)» (`prices_note` in the config).
+- `deploy.sh staging|production` (production asks first): Plesk server «jona», 46.231.204.167, SSH port 2121 as immolaria.ch, chrooted to /staging.immolaria.ch and /production.immolaria.ch (document root `public/`), plain `php` (8.4). Runs `migrate` and ends with `optimize:clear`: nothing is cached, so an edit to the server's `.env` applies at once (a cached config with an incomplete `.env` gave a bare 500 on the first staging deploy).
+- Mail via Webkeeper SMTP (`mail.webkeeper.ch`, 465, `MAIL_SCHEME=smtps`), sent from no-reply@immolaria.ch. Site-wide reply-to `MAIL_REPLY_TO_ADDRESS` / `_NAME` (config `mail.reply_to`); the contact mail replaces it with the sender, so replying answers only them (test in `ContactMailTest`).
+- Staging is live on staging.immolaria.ch.
+
 ## 2026-12-07
 
 ### Review round: form, keyholes, transitions, type
