@@ -140,17 +140,17 @@
 		z-index: 2;
 	}
 
-	/* Backgrounds and photos: a plain cross-fade. */
+	/*
+		Backgrounds and photos: a plain cross-fade. Old and new on the same curve, so their opacities
+		always add up to 1; otherwise the light page behind shows through halfway (a flash between the
+		photo columns of Über uns and Ratgeber).
+	*/
 	&::view-transition-old(page-bg),
 	&::view-transition-new(page-bg),
+	&::view-transition-old(page-aside),
 	&::view-transition-new(page-aside) {
 		animation-duration: 450ms;
 		animation-timing-function: ease-in-out;
-	}
-
-	&::view-transition-old(page-aside) {
-		animation-duration: 300ms;
-		animation-timing-function: ease-in;
 	}
 
 	&::view-transition-image-pair(occasion-photo) {
