@@ -71,7 +71,9 @@ if [[ -n $HOSTER_LINES ]]; then
 		| ssh -p "$PORT" "$HOST" "cd '$DEST/public' && cat - .htaccess > .htaccess.new && mv .htaccess.new .htaccess"
 fi
 
-echo "Migrating and refreshing caches…"
-ssh -p "$PORT" "$HOST" "cd '$DEST' && touch database/database.sqlite && $REMOTE_PHP artisan migrate --force >/dev/null && $REMOTE_PHP artisan optimize:clear >/dev/null && $REMOTE_PHP artisan optimize >/dev/null"
+# Caches are cleared, not rebuilt: an edit to the server's .env applies at once (a cached config would
+# keep the old values until the next `artisan optimize`).
+echo "Migrating and clearing caches…"
+ssh -p "$PORT" "$HOST" "cd '$DEST' && touch database/database.sqlite && $REMOTE_PHP artisan migrate --force >/dev/null && $REMOTE_PHP artisan optimize:clear >/dev/null"
 
 echo "Deployed $(git rev-parse --short HEAD) to $TARGET ($HOST:$DEST)"
