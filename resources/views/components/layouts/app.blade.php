@@ -154,6 +154,7 @@
 	</script>
 
 	{{ $head ?? '' }}
+	@stack('head')
 
 	@fonts
 

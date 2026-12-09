@@ -18,6 +18,7 @@
 	        photo shows at scale times its size in the 1440 × 900 frame, grown around the centre of the
 	        window, so the window shows about what it shows on wide screens; the box it fills fades out
 	        at the top and bottom into the same photo, blurred, behind the whole page.
+	preload: preload the photo (the largest paint on load; the browser would only find it late)
 	The slot holds the overlays drawn above the photo and below the blur.
 --}}
 @props([
@@ -31,6 +32,7 @@
 	'bottom' => null,
 	'anchor' => null,
 	'eager' => false,
+	'preload' => false,
 ])
 
 @php
@@ -84,6 +86,7 @@
 		:name="$photo"
 		:alt="$alt"
 		:loading="$eager ? 'eager' : 'lazy'"
+		:preload="$preload"
 		:sizes="$anchor !== null ? '(width < 64rem) '.round($pw / 7).'vw, 100vw' : '100vw'"
 		@class(['absolute inset-0', 'keyhole-photo' => $anchor !== null])
 		:style="$photoVars"

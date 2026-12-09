@@ -1,14 +1,10 @@
 {{-- Home: the headline on the blurred landscape, the house sharp in the keyhole; accreditations below. --}}
 <x-layouts.app page="home" tone="light">
-	<x-slot:head>
-		{{-- The photo is the largest paint on load; the browser would only find it late. --}}
-		<link rel="preload" as="image" imagesrcset="{{ asset('images/home-1440.avif') }} 1440w, {{ asset('images/home-2160.avif') }} 2160w" imagesizes="100vw" type="image/avif" fetchpriority="high">
-	</x-slot:head>
-
 	<x-slot:background>
 		<x-keyhole-scene
 			photo="home"
 			eager
+			preload
 			focus="object-[75%_50%] lg:object-right"
 			:blur="15"
 			:line="['schluesselloch-linie', 733, 114, 806, 788]"
