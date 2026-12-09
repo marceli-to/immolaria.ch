@@ -417,8 +417,13 @@
 		.page-frame:has(.keyhole-anchored) {
 			overflow: clip;
 
+			/*
+				Static, the background is 0px tall: Safari (with anchor positioning, iOS 26+) would clip the
+				photo behind the page to it, leaving the page white above the keyhole. The page clips instead.
+			*/
 			> .page-bg {
 				position: static;
+				overflow: visible;
 			}
 		}
 
