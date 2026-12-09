@@ -51,6 +51,7 @@ return [
 		['type' => 'Mehrfamilienhaus', 'note' => 'je nach Komplexität', 'price' => 'ab CHF 1’800'],
 		['type' => 'Gewerbe & Spezialimmobilien', 'note' => 'individuelle Offerte', 'price' => 'nach Aufwand'],
 	],
+	'prices_note' => 'Preise netto (nicht MwSt-pflichtig, Kleinunternehmen)',
 
 	'documents' => [
 		'Aktueller Grundbuchauszug',

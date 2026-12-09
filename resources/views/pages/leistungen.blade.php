@@ -14,15 +14,18 @@
 			nachvollziehbaren Gutachten fest. Auf Wunsch erstellen wir Ihnen gerne vorab eine verbindliche Offerte anhand eines Grundbuchauszugs.
 		</p>
 
-		<dl class="border-b border-glacier">
-			@foreach (config('immolaria.prices') as $row)
-				<div class="grid grid-cols-[1fr_auto] gap-x-24 border-t border-glacier py-12 md:flex md:items-center">
-					<dt class="font-bold md:w-2/5 md:shrink-0">{{ $row['type'] }}</dt>
-					<dd class="col-start-1 opacity-80 md:flex-1">{{ $row['note'] }}</dd>
-					<dd class="col-start-2 row-start-1 text-right font-bold whitespace-nowrap">{{ $row['price'] }}</dd>
-				</div>
-			@endforeach
-		</dl>
+		<div class="flex flex-col gap-8">
+			<dl class="border-b border-glacier">
+				@foreach (config('immolaria.prices') as $row)
+					<div class="grid grid-cols-[1fr_auto] gap-x-24 border-t border-glacier py-12 md:flex md:items-center">
+						<dt class="font-bold md:w-2/5 md:shrink-0">{{ $row['type'] }}</dt>
+						<dd class="col-start-1 opacity-80 md:flex-1">{{ $row['note'] }}</dd>
+						<dd class="col-start-2 row-start-1 text-right font-bold whitespace-nowrap">{{ $row['price'] }}</dd>
+					</div>
+				@endforeach
+			</dl>
+			<p class="text-xs italic opacity-80">{{ config('immolaria.prices_note') }}</p>
+		</div>
 
 		<div class="grid gap-32 md:grid-cols-2 md:gap-40">
 			<div class="flex flex-col gap-4">
