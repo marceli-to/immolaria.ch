@@ -31,6 +31,14 @@ class PagesTest extends TestCase
 		$this->get('/')->assertDontSee('aria-current="page"', false);
 	}
 
+	public function test_whatsapp_is_linked_on_kontakt_and_in_the_footer(): void
+	{
+		$link = 'href="https://wa.me/'.config('immolaria.company.whatsapp').'"';
+
+		$this->assertSame(2, substr_count($this->get('/kontakt')->getContent(), $link));
+		$this->assertSame(1, substr_count($this->get('/')->getContent(), $link));
+	}
+
 	public function test_structured_data_is_valid_json_ld(): void
 	{
 		preg_match('#<script type="application/ld\+json">\s*(.*?)\s*</script>#s', $this->get('/')->getContent(), $match);

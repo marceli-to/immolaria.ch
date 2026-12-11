@@ -42,6 +42,7 @@
 					<a href="tel:+41{{ str_replace(' ', '', substr($company['phone'], 1)) }}" class="hover:underline">{{ $company['phone'] }}</a><br>
 					<a href="mailto:{{ $company['email'] }}" class="hover:underline">{{ $company['email'] }}</a>
 				</p>
+				<x-button href="https://wa.me/{{ $company['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</x-button>
 			</div>
 
 			@include('pages.kontakt-form')

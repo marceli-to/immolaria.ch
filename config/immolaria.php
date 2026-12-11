@@ -15,6 +15,8 @@ return [
 		'region' => 'ZH',
 		'country' => 'CH',
 		'phone' => '044 515 20 25',
+		// For the WhatsApp links (wa.me): international format, digits only.
+		'whatsapp' => '41445152025',
 		'email' => 'fb@immolaria.ch',
 		'website' => 'www.immolaria.ch',
 		// The UID from the commercial register, for the Impressum. TODO: from the client.
