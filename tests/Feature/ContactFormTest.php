@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ContactMessageConfirmation;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -57,8 +58,35 @@ class ContactFormTest extends TestCase
 				&& $mail->hasSubject('Anfrage von Anna Muster');
 		});
 
+		Mail::assertSent(ContactMessageConfirmation::class, function (ContactMessageConfirmation $mail) {
+			return $mail->hasTo('anna@example.ch') && $mail->hasSubject('Ihre Anfrage bei Immolaria');
+		});
+
 		Http::assertSent(fn ($request) => $request['response'] === 'token'
 			&& $request['secret'] === config('services.turnstile.secret_key'));
+	}
+
+	public function test_the_confirmation_greets_by_salutation_and_repeats_nothing_else(): void
+	{
+		$message = ContactMessage::create($this->input(['message' => 'Kaufen Sie jetzt!']));
+
+		(new ContactMessageConfirmation($message))
+			->assertSeeInHtml('Guten Tag Frau Muster')
+			->assertSeeInHtml('044 515 20 25')
+			->assertDontSeeInHtml('Kaufen Sie jetzt!')
+			->assertSeeInText('Guten Tag Frau Muster');
+
+		$this->assertSame('Guten Tag Anna Muster', ContactMessage::make($this->input(['salutation' => 'Firma']))->greeting());
+	}
+
+	public function test_the_property_types_can_be_chosen(): void
+	{
+		Mail::fake();
+		$this->turnstile(true);
+
+		$this->get('/kontakt')->assertSee('<option value="Spezialimmobilie"', false)->assertSee('<option value="Gewerbe"', false);
+		$this->postJson('/kontakt', $this->input(['property_type' => 'Spezialimmobilie']))->assertCreated();
+		$this->postJson('/kontakt', $this->input(['property_type' => 'Gewerbe & Spezialimmobilien']))->assertJsonValidationErrors('property_type');
 	}
 
 	public function test_the_mail_renders_the_message(): void

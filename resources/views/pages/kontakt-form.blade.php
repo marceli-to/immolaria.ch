@@ -3,15 +3,11 @@
 	swaps itself for the thank-you note; without, the page reloads with errors or the note.
 	First name, surname and e-mail are required; the design marks nothing, so the errors say so when it matters.
 --}}
-@php
-	$types = collect(config('immolaria.prices'))->pluck('type')->all();
-@endphp
-
 <div x-data="contactForm(@js((object) $errors->getMessages()))" class="min-w-0 flex-1">
 	@if (session('contact_sent'))
 		<div role="status" class="flex flex-col gap-8">
 			<p class="text-lead">Vielen Dank für Ihre Anfrage.</p>
-			<p>Wir melden uns so bald wie möglich bei Ihnen.</p>
+			<p>Sie erhalten eine Bestätigung per E-Mail. Wir melden uns so bald wie möglich bei Ihnen.</p>
 		</div>
 	@else
 		<form
@@ -42,7 +38,7 @@
 				<x-contact-field name="zip" label="PLZ" autocomplete="postal-code" inputmode="numeric" />
 				<x-contact-field name="city" label="Ort" autocomplete="address-level2" class="col-span-2 sm:col-span-1" />
 			</div>
-			<x-contact-field name="property_type" label="Objektart" type="select" :options="$types" />
+			<x-contact-field name="property_type" label="Objektart" type="select" :options="config('immolaria.property_types')" />
 			<x-contact-field name="message" label="Ihre Nachricht" type="textarea" />
 
 			<div class="flex flex-col gap-8">
@@ -69,7 +65,7 @@
 
 		<div x-show="sent" x-cloak x-ref="thanks" tabindex="-1" role="status" class="flex flex-col gap-8 focus:outline-none">
 			<p class="text-lead">Vielen Dank<span x-show="name" x-text="', ' + name"></span>.</p>
-			<p>Ihre Anfrage ist bei uns angekommen. Wir melden uns so bald wie möglich bei Ihnen.</p>
+			<p>Ihre Anfrage ist bei uns angekommen, eine Bestätigung ist unterwegs zu Ihnen. Wir melden uns so bald wie möglich bei Ihnen.</p>
 		</div>
 	@endif
 </div>

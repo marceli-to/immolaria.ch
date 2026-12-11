@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 
 /**
  * The enquiry form on /kontakt. First name, surname and email are required; the property type is one of
- * the price list; the Turnstile token must check out with Cloudflare.
+ * config('immolaria.property_types'); the Turnstile token must check out with Cloudflare.
  */
 class ContactRequest extends FormRequest
 {
@@ -39,7 +39,7 @@ class ContactRequest extends FormRequest
 			'street' => ['nullable', 'string', 'max:200'],
 			'zip' => ['nullable', 'string', 'max:10'],
 			'city' => ['nullable', 'string', 'max:100'],
-			'property_type' => ['nullable', Rule::in(collect(config('immolaria.prices'))->pluck('type'))],
+			'property_type' => ['nullable', Rule::in(config('immolaria.property_types'))],
 			'message' => ['nullable', 'string', 'max:5000'],
 			'cf-turnstile-response' => ['bail', 'required', new Turnstile($this->ip())],
 		];

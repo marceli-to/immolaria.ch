@@ -39,6 +39,16 @@ class PagesTest extends TestCase
 		$this->assertSame(1, substr_count($this->get('/')->getContent(), $link));
 	}
 
+	public function test_google_tag_manager_only_with_an_id(): void
+	{
+		$this->get('/')->assertDontSee('googletagmanager', false);
+
+		config(['services.google_tag_manager.id' => 'GTM-KQV5R86M']);
+		$html = $this->get('/')->getContent();
+		$this->assertStringContainsString("'dataLayer',\"GTM-KQV5R86M\")", $html);
+		$this->assertStringContainsString('ns.html?id=GTM-KQV5R86M', $html);
+	}
+
 	public function test_structured_data_is_valid_json_ld(): void
 	{
 		preg_match('#<script type="application/ld\+json">\s*(.*?)\s*</script>#s', $this->get('/')->getContent(), $match);

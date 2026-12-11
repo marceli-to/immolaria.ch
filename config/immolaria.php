@@ -31,7 +31,10 @@ return [
 	],
 
 	// Where the contact form sends its messages.
-	'contact_recipient' => env('IMMOLARIA_CONTACT_RECIPIENT', 'fb@immolaria.ch'),
+	'contact_recipient' => env('IMMOLARIA_CONTACT_RECIPIENT', 'info@immolaria.ch'),
+
+	// The «Objektart» select of the contact form.
+	'property_types' => ['Einfamilienhaus', 'Eigentumswohnung', 'Bauland', 'Mehrfamilienhaus', 'Gewerbe', 'Spezialimmobilie'],
 
 	/*
 	 * The main pages in the order of the navigation. The order also sets the direction of the
@@ -45,7 +48,7 @@ return [
 		'kontakt' => ['label' => 'Kontakt', 'path' => '/kontakt'],
 	],
 
-	// Leistungen: «Kosten und Unterlagen». The type also fills the «Objektart» select of the contact form.
+	// Leistungen: «Kosten und Unterlagen».
 	'prices' => [
 		['type' => 'Einfamilienhaus', 'note' => 'inkl. Besichtigung und Gutachten', 'price' => 'CHF 1’600–1’800'],
 		['type' => 'Eigentumswohnung', 'note' => 'inkl. Besichtigung und Gutachten', 'price' => 'CHF 1’600–1’800'],

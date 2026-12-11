@@ -25,6 +25,14 @@ class ContactMessage extends Model
 		return trim("{$this->first_name} {$this->name}");
 	}
 
+	/** «Guten Tag Frau Muster», for the confirmation mail; with the full name where the salutation doesn't fit before a surname. */
+	public function greeting(): string
+	{
+		return in_array($this->salutation, ['Frau', 'Herr', 'Familie'], true) && $this->first_name
+			? "Guten Tag {$this->salutation} {$this->name}"
+			: "Guten Tag {$this->fullName()}";
+	}
+
 	/** The address of the property, on one line, or null when none was given. */
 	public function propertyAddress(): ?string
 	{

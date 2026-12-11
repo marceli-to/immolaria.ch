@@ -47,12 +47,18 @@
 	// The order the pages slide in, and the Ratgeber occasions, for the transition script.
 	$order = collect(config('immolaria.pages'))->pluck('path')->push('/impressum', '/datenschutz')->values();
 	$occasions = array_keys(config('immolaria.occasions'));
+
+	// Google Tag Manager, GA4 is set up in the container. Only where GOOGLE_TAG_MANAGER_ID is set (production).
+	$gtm = config('services.google_tag_manager.id');
 @endphp
 
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
 	<meta charset="utf-8">
+	@if ($gtm)
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($gtm));</script>
+	@endif
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{{ $title }}</title>
 	<meta name="description" content="{{ $description }}">
@@ -161,6 +167,9 @@
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+	@if ($gtm)
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	@endif
 	<a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-12 focus:left-12 focus:z-50 focus:bg-white focus:px-16 focus:py-8">Zum Inhalt springen</a>
 
 	<div class="page-frame relative isolate flex min-h-svh flex-col overflow-x-clip lg:min-h-[max(100svh,720px)]">

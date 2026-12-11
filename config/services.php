@@ -29,6 +29,11 @@ return [
 	],
 
 	// Cloudflare Turnstile on the contact form. The defaults are Cloudflare's test keys, which always pass.
+	// Empty outside production, so local and staging visits are not tracked.
+	'google_tag_manager' => [
+		'id' => env('GOOGLE_TAG_MANAGER_ID'),
+	],
+
 	'turnstile' => [
 		'site_key' => env('TURNSTILE_SITE_KEY') ?: '1x00000000000000000000AA',
 		'secret_key' => env('TURNSTILE_SECRET_KEY') ?: '1x0000000000000000000000000000000AA',
