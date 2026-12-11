@@ -28,7 +28,7 @@ npm run build     # if you changed the design; commit public/build
 ./deploy.sh production   # /production.immolaria.ch, asks first
 ```
 
-`deploy.sh` runs the tests, exports the committed code, installs production dependencies, syncs it to the server over SSH, runs the migrations and clears the caches (nothing is cached, so edits to the server `.env` apply at once). The server's `.env`, `storage/` and `database/database.sqlite` are left alone. On the server, `.env` needs `APP_ENV=production` (staging: `APP_ENV=staging`, so search engines stay out), `APP_URL`, the SMTP settings (`MAIL_*`), `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` and, if not fb@immolaria.ch, `IMMOLARIA_CONTACT_RECIPIENT`.
+`deploy.sh` runs the tests, exports the committed code, installs production dependencies, syncs it to the server over SSH, runs the migrations and clears the caches (nothing is cached, so edits to the server `.env` apply at once). The server's `.env`, `storage/` and `database/database.sqlite` are left alone. On the server, `.env` needs `APP_ENV=production` (staging: `APP_ENV=staging`, so search engines stay out), `APP_URL`, the SMTP settings (`MAIL_*`), `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`, `IMMOLARIA_CONTACT_RECIPIENT` and `MAIL_REPLY_TO_ADDRESS` (info@immolaria.ch), and on production only `GOOGLE_TAG_MANAGER_ID` (GTM-KQV5R86M; empty means no tracking).
 
 ## Where things are
 
@@ -42,7 +42,7 @@ npm run build     # if you changed the design; commit public/build
 | `resources/views/components/` | Header with the mobile menu, footer, `<x-page-text>`, `<x-picture>`, `<x-button>`, `<x-contact-field>`, legal page frame |
 | `resources/css/app.css` | Theme (1px spacing unit, type scale, colours), the view transitions, the keyhole utilities (`page-frame` sets `--u`, one design pixel) |
 | `resources/js/contact-form.js` | Posts the contact form in the background; without JavaScript it posts normally |
-| `app/Http/Controllers/ContactController.php` | → `ContactRequest` (validation + `Rules\Turnstile`) → `Actions\Contact\SubmitContactMessage` (stores, then mails) → `ContactMessageResource` |
+| `app/Http/Controllers/ContactController.php` | → `ContactRequest` (validation + `Rules\Turnstile`) → `Actions\Contact\SubmitContactMessage` (stores, mails Immolaria, confirms to the sender) → `ContactMessageResource` |
 | `resources/images/` | Photo sources and `images.json`; `npm run images` renders AVIF/WebP/JPEG per width to `public/images` |
 | `public/images/svg/` | Logos, keyhole outlines and windows (from the Figma page «Entwicklung») |
 | `artwork/signet.svg`, `logo-immolaria.svg` | Sources of the favicons and the mail logo; `npm run icons` renders them |

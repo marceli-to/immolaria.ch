@@ -2,6 +2,17 @@
 
 What has been done, newest first. What's still open is in `docs/missing.md`.
 
+## 2026-12-11
+
+### Client feedback round
+
+- Kontakt: «WhatsApp» button below the address, and «WhatsApp» after the phone number in the footer; both link to `https://wa.me/` + `company.whatsapp` (the main number 044 515 20 25, as asked).
+- Contact form: enquiries go to info@immolaria.ch (`IMMOLARIA_CONTACT_RECIPIENT`), the site-wide reply-to too (`MAIL_REPLY_TO_ADDRESS`).
+- Confirmation mail to the sender (`ContactMessageConfirmation`, «Ihre Anfrage bei Immolaria», greeting from `ContactMessage::greeting()`). It repeats nothing typed but the name, so the form can't relay text to any address; a failing confirmation is reported but leaves `mailed_at` alone.
+- «Objektart» has its own list (`property_types`): Einfamilienhaus, Eigentumswohnung, Bauland, Mehrfamilienhaus, Gewerbe, Spezialimmobilie. The price table keeps «Gewerbe & Spezialimmobilien».
+- Google Tag Manager GTM-KQV5R86M in the layout (head script and noscript iframe), only where `GOOGLE_TAG_MANAGER_ID` is set, so local and staging aren't tracked. GA4 (G-XXFZLV7EDJ) belongs in the container, not the code (the client's snippet mixed gtm.js with gtag calls). Datenschutz: new section on Google Analytics / Tag Manager; cookie and font paragraphs no longer promise «no connections to Google».
+- Already done earlier, from the same list: «Mitglied bei» closer to the bank logos, «Offerte anfragen» links to Kontakt.
+
 ## 2026-12-09
 
 ### Review on a MacBook (short window)
