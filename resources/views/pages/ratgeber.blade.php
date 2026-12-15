@@ -33,7 +33,7 @@
 						<a
 							href="{{ $loop->first ? route('ratgeber') : route('ratgeber', $slug) }}#anlass"
 							@if ($slug === $current) aria-current="page" @endif
-							class="flex h-36 items-center rounded-full border border-midnight/45 px-16 whitespace-nowrap transition-colors duration-200 not-aria-[current=page]:hover:border-glacier/50 not-aria-[current=page]:hover:bg-glacier/50 aria-[current=page]:border-midnight aria-[current=page]:bg-midnight aria-[current=page]:text-white"
+							class="flex h-36 items-center rounded-full border border-midnight/45 px-16 whitespace-nowrap transition-colors duration-200 not-aria-[current=page]:hover:border-glacier not-aria-[current=page]:hover:bg-glacier aria-[current=page]:border-midnight aria-[current=page]:bg-midnight aria-[current=page]:text-white"
 						>{{ $item['label'] }}</a>
 					</li>
 				@endforeach
@@ -45,7 +45,7 @@
 			<p class="occasion-text max-w-524">{{ $occasion['text'] }}</p>
 		</div>
 
-		<x-button :href="config('immolaria.ggst_calculator')" target="_blank" rel="noopener" variant="soft">GGST-Rechner</x-button>
+		<x-button :href="config('immolaria.ggst_calculator')" target="_blank" rel="noopener" variant="glacier">GGST-Rechner</x-button>
 	</x-page-text>
 
 	<x-slot:aside class="mt-48 aspect-4/5 overflow-hidden lg:mt-0 lg:aspect-auto">
