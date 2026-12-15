@@ -2,6 +2,7 @@
 	Ratgeber: four occasions for a valuation. Each is its own address (/ratgeber/{slug}), so the tabs are
 	links and work without JavaScript; on wide screens the photo slides to the next (app.css). The links
 	land on #anlass, so a phone stays at the tabs; on wide screens the scroll margin keeps the page still.
+	Title, lead and text are spaced as on Über uns. Below the text: the Grundstückgewinnsteuer calculator.
 	$current: the slug of the occasion shown.
 --}}
 @php
@@ -19,10 +20,10 @@
 		<div class="bg-light absolute inset-0"></div>
 	</x-slot:background>
 
-	<x-page-text gap="gap-24 lg:gap-40">
+	<x-page-text>
 		<x-slot:title>Die solide Grundlage<br class="max-md:hidden"> für fundierte<br class="max-md:hidden"> Immobilienentscheidungen.</x-slot:title>
 
-		<p class="text-lead lg:mt-28">Neutral und verlässlich bewerten – in jeder Lebenssituation.</p>
+		<p class="text-lead lg:pt-20">Neutral und verlässlich bewerten – in jeder Lebenssituation.</p>
 
 		{{-- Stacked where the four don't fit in a row; on wide screens they wrap only below 1440. --}}
 		<nav id="anlass" aria-label="Anlässe" class="scroll-mt-20 lg:scroll-mt-[100svh]">
@@ -32,14 +33,19 @@
 						<a
 							href="{{ $loop->first ? route('ratgeber') : route('ratgeber', $slug) }}#anlass"
 							@if ($slug === $current) aria-current="page" @endif
-							class="flex h-36 items-center rounded-full border border-midnight/45 px-16 whitespace-nowrap transition-colors duration-200 hover:border-midnight aria-[current=page]:border-midnight aria-[current=page]:bg-midnight aria-[current=page]:text-white"
+							class="flex h-36 items-center rounded-full border border-midnight/45 px-16 whitespace-nowrap transition-colors duration-200 not-aria-[current=page]:hover:border-glacier/50 not-aria-[current=page]:hover:bg-glacier/50 aria-[current=page]:border-midnight aria-[current=page]:bg-midnight aria-[current=page]:text-white"
 						>{{ $item['label'] }}</a>
 					</li>
 				@endforeach
 			</ul>
 		</nav>
 
-		<p class="occasion-text max-w-524">{{ $occasion['text'] }}</p>
+		{{-- In a box of its own: the column caps its children at 800, which beat the 524 of the text. --}}
+		<div>
+			<p class="occasion-text max-w-524">{{ $occasion['text'] }}</p>
+		</div>
+
+		<x-button :href="config('immolaria.ggst_calculator')" target="_blank" rel="noopener" variant="glacier">GGST-Rechner</x-button>
 	</x-page-text>
 
 	<x-slot:aside class="mt-48 aspect-4/5 overflow-hidden lg:mt-0 lg:aspect-auto">

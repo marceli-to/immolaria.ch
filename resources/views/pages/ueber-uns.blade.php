@@ -11,7 +11,7 @@
 			<p class="text-lead">Fundierte Marktkenntnis, persönliche Beratung und nachvollziehbare Gutachten.</p>
 			<p class="max-w-524">
 				Eine solide Immobilienbewertung erfordert Fachwissen und Gespür für den lokalen Markt. Als unabhängiger Partner
-				begleiten wir Sie persönlich – mit klaren Analysen und praxiserprobten Schätzungen.
+				begleiten wir Sie persönlich mit klaren Analysen und praxiserprobten Schätzungen.
 			</p>
 		</div>
 

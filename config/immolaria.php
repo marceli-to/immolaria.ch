@@ -79,6 +79,9 @@ return [
 	 * Ratgeber: one occasion per tab, each its own URL (/ratgeber/{slug}); the first is /ratgeber.
 	 * `focus` is the photo's object-position class, the crop of the design.
 	 */
+	// Ratgeber: the Grundstückgewinnsteuer calculator of Solver Advisory, linked below the text.
+	'ggst_calculator' => 'https://www.solver-advisory.ch/services/digital-tools/ggst-rechner/',
+
 	'occasions' => [
 		'kauf-und-verkauf' => [
 			'label' => 'Kauf und Verkauf',
