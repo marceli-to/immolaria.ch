@@ -45,7 +45,7 @@
 			<p class="occasion-text max-w-524">{{ $occasion['text'] }}</p>
 		</div>
 
-		<x-button :href="config('immolaria.ggst_calculator')" target="_blank" rel="noopener" variant="glacier">GGST-Rechner</x-button>
+		<x-button :href="config('immolaria.ggst_calculator')" target="_blank" rel="noopener" variant="soft">GGST-Rechner</x-button>
 	</x-page-text>
 
 	<x-slot:aside class="mt-48 aspect-4/5 overflow-hidden lg:mt-0 lg:aspect-auto">
