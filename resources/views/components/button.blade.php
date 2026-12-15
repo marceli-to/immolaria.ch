@@ -4,7 +4,7 @@
 	solid: filled Midnight with white text, where an outline gets lost on a busy background (the
 	contact form's submit button over the photo) · glacier: filled Glacier with dark text, for a link
 	that leaves the site (GGST-Rechner, WhatsApp in the footer).
-	Hover: Midnight with white text, the look of solid; solid itself lightens a little instead.
+	Hover: Midnight with white text, the look of solid; solid itself turns Glacier with dark text, as the Ratgeber pills.
 	size 'sm': a pill as high as a line of the footer (22px), in its type size.
 --}}
 @props([
@@ -23,7 +23,7 @@
 		'border-white text-white focus-visible:outline-white' => $variant === 'light',
 		'border-midnight text-midnight' => $variant === 'dark',
 		'border-glacier bg-glacier text-midnight' => $variant === 'glacier',
-		'border-0 bg-midnight text-white hover:bg-midnight/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-midnight' => $variant === 'solid',
+		'border-0 bg-midnight text-white hover:bg-glacier hover:text-midnight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-midnight' => $variant === 'solid',
 	]);
 @endphp
 

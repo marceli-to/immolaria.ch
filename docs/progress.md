@@ -9,7 +9,7 @@ What has been done, newest first. What's still open is in `docs/missing.md`.
 - Ratgeber: title → lead → pills → text spaced as on Über uns (the column's default 32px, lead 20px lower from lg; was 40 / 68 after the design's own panel). The text is 524px wide again: the column's `*:max-w-800` had beaten its `max-w-524`, so it now sits in a box of its own.
 - Ratgeber pills: hover as the outline button on Kontakt (Glacier at 50 %).
 - Ratgeber: button «GGST-Rechner» below the text, to Solver Advisory's calculator in a new tab (`ggst_calculator` in the config). New button variant `glacier` (Glacier, hover Midnight) and size `sm`.
-- Button hovers (second note the same day): outline buttons (Offerte anfragen, WhatsApp on Kontakt) turn Midnight with white text; GGST-Rechner and WhatsApp in the footer are variant `glacier` (filled Glacier, hover Midnight); the Ratgeber pills hover in the same Glacier.
+- Button hovers (second note the same day): outline buttons (Offerte anfragen, WhatsApp on Kontakt) turn Midnight with white text; GGST-Rechner and WhatsApp in the footer are variant `glacier` (filled Glacier, hover Midnight); the Ratgeber pills hover in the same Glacier, and so does «Anfrage senden».
 - Footer: WhatsApp is a small Glacier pill (`size="sm"`, 22px high, so the line keeps its height).
 - Über uns: no dash in the last line of the intro; new portrait (retouched face), cut from the 2670×4000 original to the old framing (left 673, top 869, 1997×3131).
 - ZKB logo: the official file (`ZKB_Logo_white_sRGB.svg`), its viewBox cut to the logo without the clear space, so it shows at 94×22 as before.
